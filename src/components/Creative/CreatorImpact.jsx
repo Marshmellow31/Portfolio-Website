@@ -72,7 +72,7 @@ export default function CreatorImpact({ sectionRef, snapshot, status }) {
                 { label: 'Top 6 combined', value: `${Math.round(snapshot.aggregate.topSixViews / 1_000_000)}M`, note: 'Peak flagship reach' },
               ].map((metric, i) => (
                 <div key={metric.label} className="group flex min-h-44 flex-col justify-between bg-bg p-6 transition-colors hover:bg-white/[0.025] md:p-8">
-                  <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-text-dim">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-text-dim">
                     <span>{metric.label}</span>
                     <span className="opacity-40">0{i + 1}</span>
                   </div>
@@ -80,7 +80,7 @@ export default function CreatorImpact({ sectionRef, snapshot, status }) {
                     <span className="block font-heading text-[clamp(28px,3.8vw,52px)] font-semibold leading-none tracking-[-0.05em] text-text-bright">
                       {metric.value}
                     </span>
-                    <span className="mt-2 block font-mono text-[9px] uppercase tracking-[0.14em] text-text-faint">
+                    <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.14em] text-text-faint">
                       {metric.note}
                     </span>
                   </div>
@@ -128,7 +128,7 @@ export default function CreatorImpact({ sectionRef, snapshot, status }) {
           </div>
 
           {/* Audit Provenance Callout */}
-          <div className="mt-16 flex flex-col justify-between gap-4 border border-border bg-surface/40 p-5 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-text-faint md:flex-row md:items-center md:text-[10px]">
+          <div className="mt-16 flex flex-col justify-between gap-4 border border-border bg-surface/40 p-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-text-faint md:flex-row md:items-center md:text-[10px]">
             <span>
               Audit timestamp: {snapshot.capturedAt} · Profile reports {snapshot.profile.publishedPosts} posts · {snapshot.profile.accessibleReelUrls} unique URLs verified
             </span>

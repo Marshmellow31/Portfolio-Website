@@ -89,17 +89,17 @@ export default function BlogPost() {
       }
       const wholeLineBold = trimmed.match(/^\*\*([^*]+)\*\*$/);
       if (wholeLineBold) {
-        return <p key={i} className="font-mono text-sm text-text-dim uppercase tracking-widest mt-6 mb-2">{wholeLineBold[1]}</p>;
+        return <p key={i} className="text-[18px] font-semibold text-text mt-6 mb-2">{wholeLineBold[1]}</p>;
       }
       if (trimmed.startsWith('- ')) {
         return (
           <div key={i} className="flex gap-3 mb-2 pl-4">
             <span className="text-text-faint mt-1">•</span>
-            <p className="font-mono text-sm text-text-muted leading-relaxed">{renderInline(trimmed.slice(2))}</p>
+            <p className="m-0 text-[17px] text-text-muted leading-[1.7]">{renderInline(trimmed.slice(2))}</p>
           </div>
         );
       }
-      return <p key={i} className="font-mono text-sm text-text-muted leading-relaxed mb-4">{renderInline(trimmed)}</p>;
+      return <p key={i} className="text-[17px] text-text-muted leading-[1.75] mb-5 text-pretty">{renderInline(trimmed)}</p>;
     });
   };
 
@@ -121,7 +121,7 @@ export default function BlogPost() {
               ))}
             </div>
 
-            <h1 className="font-heading text-4xl md:text-6xl leading-tight mb-6" style={{ letterSpacing: '-0.03em' }}>{post.title}</h1>
+            <h1 className="font-bold text-4xl md:text-6xl leading-[1.05] mb-6 text-balance" style={{ letterSpacing: '-0.03em' }}>{post.title}</h1>
             
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2 text-text-dim">

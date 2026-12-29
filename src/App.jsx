@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { FaCamera } from 'react-icons/fa';
+import { FiFlag } from 'react-icons/fi';
 import { useLenis } from 'lenis/react';
 import { Analytics } from '@vercel/analytics/react';
 import Skeleton from './components/Skeleton/Skeleton';
@@ -130,13 +130,25 @@ export default function App() {
                   {item.name}
                 </a>
               ) : item.to ? (
-                <Link
+                <NavLink
                   key={item.name}
                   to={item.to}
-                  className="font-mono text-[11px] tracking-[.12em] uppercase text-text-dim no-underline hover:text-text transition-colors"
+                  end={item.to === '/'}
+                  className={({ isActive }) => `relative py-2 font-mono text-[11px] tracking-[.12em] uppercase no-underline transition-colors ${isActive ? 'text-text-bright' : 'text-text-dim hover:text-text'}`}
                 >
-                  {item.name}
-                </Link>
+                  {({ isActive }) => (
+                    <>
+                      {item.name}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute inset-x-0 bottom-0 h-px bg-white"
+                          transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                        />
+                      )}
+                    </>
+                  )}
+                </NavLink>
               ) : (
                 <a
                   key={item.name}
@@ -152,8 +164,8 @@ export default function App() {
                 to="/drift"
                 className="group flex items-center gap-2 font-mono text-[11px] tracking-[.1em] uppercase text-white/70 hover:text-white no-underline bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-1.5 transition-all duration-300 backdrop-blur-md"
               >
-                <FaCamera className="text-[13px] opacity-80 group-hover:opacity-100 transition-opacity" />
-                Playground
+                <FiFlag className="text-[13px] opacity-80 group-hover:opacity-100 transition-opacity" />
+                Race
               </Link>
 
               <button
@@ -177,7 +189,7 @@ export default function App() {
             position="right"
             items={[
               ...navLinks.map(item => ({ label: item.name, link: item.href || item.to || sectionHref(item.hash), download: item.download })),
-              { label: 'Playground', link: '/drift' },
+              { label: 'Race', link: '/drift' },
             ]}
             colors={['#111114', '#1a1a1e']}
             displaySocials={false}
@@ -229,7 +241,7 @@ export default function App() {
       </main>
 
       {/* ──────────── Custom cursor (desktop only) ──────────── */}
-      <Cursor />
+      {!isRace && <Cursor />}
       <Analytics />
 
       {/* ──────────── Floating ⌘K terminal (global) ──────────── */}
@@ -238,7 +250,7 @@ export default function App() {
       {/* ──────────── Footer ──────────── */}
       {!isRace && <footer className="flex flex-wrap gap-y-3 gap-x-8 items-center justify-between px-[clamp(20px,6vw,96px)] py-7 border-t border-border">
           <div className="font-mono text-[11px] tracking-[.08em] text-text-faint">
-            © 2026 Harshil Patel — built with React, coffee &amp; questionable sleep
+            © {new Date().getFullYear()} Harshil Patel — built with React, coffee &amp; questionable sleep
           </div>
           <a
             href="mailto:1080patelharshil@gmail.com"

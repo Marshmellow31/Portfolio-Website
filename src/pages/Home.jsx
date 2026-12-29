@@ -6,7 +6,7 @@ import { Reveal, CountUp } from '../components/Reveal/Reveal';
 import CopyButton from '../components/CopyButton';
 import GithubActivity from '../components/GithubActivity/GithubActivity';
 import { Link } from 'react-router-dom';
-import { workHistory, getProjectBySlug } from '../data/portfolio';
+import { workHistory, selectedWork, getProjectBySlug } from '../data/portfolio';
 import { testimonials } from '../data/testimonials';
 import useMediaQuery from '../utils/useMediaQuery';
 import useSEO from '../utils/useSEO';
@@ -57,6 +57,8 @@ const stackIcons = [
   { Icon: SiDocker, color: '#2496ED', name: 'Docker' },
   { Icon: SiEslint, color: '#4B32C3', name: 'ESLint' }
 ];
+
+const liveClients = selectedWork.filter((p) => p.live && ['client', 'internship'].includes(p.group)).length;
 
 // Desktop-only: keeps the animated background off phones.
 const StrandsBG = lazy(() => import('../components/StrandsBG/StrandsBG'));
@@ -145,18 +147,18 @@ export default function Home() {
             }}
           >
             Software engineer building high-reliability web applications, native Android systems,
-            and client software — engineered for real users, production scale, and strict correctness.
+            and client software, with real users and strict correctness in mind.
           </p>
 
           {/* Phones: full-width primary, two-up secondary row, three-up socials.
               From sm up the wrappers use `contents`/`flex` so the desktop row is unchanged. */}
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 mt-8 sm:mt-11 pointer-events-auto animate-[hpFadeUp_0.8s_ease_0.2s_both]">
-            <a
-              href="/projects"
+            <Link
+              to="/projects"
               className="inline-flex w-full sm:w-auto items-center justify-center bg-text text-bg no-underline text-[14px] sm:text-[13px] font-semibold px-[26px] h-[52px] sm:h-[46px] rounded-[4px] transition-colors hover:bg-white"
             >
               See projects
-            </a>
+            </Link>
             <div className="flex gap-3 w-full sm:w-auto sm:contents">
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent('hp-terminal-toggle'))}
@@ -170,12 +172,12 @@ export default function Home() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
                 </div>
               </button>
-              <a
-                href="/creative"
+              <Link
+                to="/creative"
                 className="inline-flex flex-1 sm:flex-none items-center justify-center text-text no-underline text-[14px] sm:text-[13px] font-medium px-4 sm:px-[26px] h-[52px] sm:h-[46px] rounded-[4px] border border-border-strong transition-colors hover:border-white/50"
               >
                 Creative side
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -293,17 +295,17 @@ export default function Home() {
               className="m-0 text-text-muted max-w-[620px]"
               style={{ fontSize: 'clamp(17px,1.5vw,20px)', lineHeight: 1.65, textWrap: 'pretty' }}
             >
-              Third-year B.Tech CSE at IIIT Vadodara. I've shipped corporate websites, a
-              loyalty CRM a salon uses daily, a payments platform in production, and native
-              Android tooling — across React, Svelte, Kotlin, Flutter, and AI APIs. I care
-              about the last 10%: performance, motion, and the details recruiters can't fake.
+              Third-year B.Tech CSE at IIIT Vadodara. I've shipped a shared-expense app on
+              Google Play and the web, corporate sites from a summer internship, and builds for
+              local businesses, across React, Kotlin, Postgres and Rust. I also study how drones
+              lose and regain their position. I care most about the last 10%: speed, motion and correctness.
             </p>
           </Reveal>
 
           <Reveal className="flex flex-col justify-end">
             {[
-              { label: 'PROJECTS SHIPPED', target: 15, suffix: '+', link: '/projects' },
-              { label: 'CLIENT PRODUCTS IN PRODUCTION', target: 6, suffix: '', link: '#experience' },
+              { label: 'PROJECTS, EACH WITH A CASE STUDY', target: selectedWork.length, suffix: '', link: '/projects' },
+              { label: 'CLIENT WEBSITES LIVE', target: liveClients, suffix: '', link: '#experience' },
             ].map((s) => (
               <a
                 key={s.label}
@@ -382,7 +384,7 @@ export default function Home() {
               </div>
             ))}
             {stackIcons.map((item, i) => (
-              <div key={'dup'+i} className="group relative flex justify-center">
+              <div key={'dup'+i} aria-hidden="true" className="group relative flex justify-center">
                 <item.Icon
                   className="text-[30px] sm:text-[60px] group-hover:scale-110 transition-transform duration-300 cursor-pointer"
                   style={{ color: item.color }}
@@ -416,6 +418,7 @@ export default function Home() {
               <div key={job.company} className="border-b border-border group flex flex-col">
                 <button
                   onClick={() => setOpenAccordion(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
                   className="w-full text-left px-[clamp(20px,6vw,96px)] py-3.5 md:py-4 flex flex-col md:flex-row md:items-center justify-between hover:bg-white/[0.02] transition-colors cursor-pointer"
                 >
                   <h3
@@ -424,9 +427,9 @@ export default function Home() {
                   >
                     {job.company}
                   </h3>
-                  <div className="flex flex-col items-start md:items-end mt-2 md:mt-0 opacity-60">
-                    <span className="font-mono text-[9.5px] md:text-[10px] tracking-[.15em] uppercase">{job.role}</span>
-                    <span className="font-serif italic text-text-muted mt-0.5 text-[12px]">{job.location}</span>
+                  <div className="flex flex-col items-start md:items-end mt-2 md:mt-0 opacity-80">
+                    <span className="font-mono text-[10px] md:text-[11px] tracking-[.1em] uppercase">{job.role}</span>
+                    <span className="text-text-muted mt-0.5 text-[12.5px]">{[job.period, job.location].filter(Boolean).join(' · ')}</span>
                   </div>
                 </button>
                 <AnimatePresence>
@@ -572,11 +575,11 @@ export default function Home() {
         <Reveal>
           <div ref={teaserRef}>
             {teaserNear ? (
-              <Suspense fallback={<div className="h-[320px] md:h-[380px] rounded-2xl border border-border bg-surface" />}>
+              <Suspense fallback={<div className="h-[340px] md:h-[440px] rounded-2xl border border-border bg-surface" />}>
                 <DriveTeaser />
               </Suspense>
             ) : (
-              <div className="h-[320px] md:h-[380px] rounded-2xl border border-border bg-surface" />
+              <div className="h-[340px] md:h-[440px] rounded-2xl border border-border bg-surface" />
             )}
           </div>
         </Reveal>
@@ -590,7 +593,7 @@ export default function Home() {
       {/* ──────────── CONTACT ──────────── */}
       <section id="contact" style={{ padding: 'clamp(100px,12vw,180px) clamp(20px,6vw,96px)' }}>
         <Reveal>
-          <div className="mono-label mb-6">07 — Contact</div>
+          <div className="mono-label mb-6"><span className="sm:hidden">06</span><span className="hidden sm:inline">08</span> — Contact</div>
           <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
             <a
               href="mailto:1080patelharshil@gmail.com"

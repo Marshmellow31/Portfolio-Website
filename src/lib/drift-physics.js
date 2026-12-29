@@ -35,6 +35,13 @@ export function gearFor(speed) {
   return g;
 }
 
+/* 0..1 within the current gear, for cars that only track a speed. */
+export function revsFor(speed) {
+  const g = gearFor(speed) - 1;
+  const lo = GEARS[g], hi = GEARS[g + 1] ?? MAX_SPEED;
+  return Math.min(1, Math.max(0, (speed - lo) / Math.max(1, hi - lo)));
+}
+
 /* Create a fresh car state at the given position + heading. */
 export function createCarState(x, z, heading) {
   return {
@@ -89,7 +96,7 @@ export function stepCar(s, input, dt, onRoad, tune) {
 
   /* ── Steering — direct yaw-rate control, softer at speed.
      Flipped while reversing so backing up steers like a real car. ── */
-  const raw = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+  const raw = input.axis ? -input.axis : (input.left ? 1 : 0) - (input.right ? 1 : 0);
   s.steer += (raw - s.steer) * Math.min(1, dt * 9);
   const yawRate = (STEER_LOW + (STEER_HIGH - STEER_LOW) * spdN) * (T.steer || 1);
   s.heading += yawRate * s.steer * dir * Math.min(1, s.speed / 5) * dt;
@@ -206,7 +213,7 @@ export function stepDriftCar(s, input, dt, onRoad) {
   if (s.yawRate === undefined) s.yawRate = 0;
 
   // fast steering response — catching a slide needs quick counter-steer
-  const raw = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+  const raw = input.axis ? -input.axis : (input.left ? 1 : 0) - (input.right ? 1 : 0);
   s.steer += (raw - s.steer) * Math.min(1, dt * 16);
   const delta = s.steer * DC.STEER;
 

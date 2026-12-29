@@ -96,14 +96,8 @@
     }
     </script>
 
-    <!-- Fonts — JetBrains Mono is only used for mono accents, never for body
-         copy, so it must not block the first paint. Loaded async via the
-         media="print" swap; the noscript copy covers JS-off clients. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all';this.onload=null" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <!-- Body and heading face, self-hosted. See src/index.css. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-latin-v6.woff2" crossorigin />
   </head>
   <body>
     <!-- Skip to main content — a11y + crawlability -->

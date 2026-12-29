@@ -56,7 +56,7 @@ export default function SocialOrbit3D({ className = '' }) {
           <div className="mono-label">Find me online</div>
           <p className="m-0 mt-2 text-[12px] text-text-faint">Profiles, work, and occasional updates.</p>
         </div>
-        <div className="hidden sm:block font-mono text-[9px] uppercase tracking-[.14em] text-text-faint">Select a profile ↗</div>
+        <div className="hidden sm:block font-mono text-[10px] uppercase tracking-[.14em] text-text-faint">Select a profile ↗</div>
       </div>
 
       <div className="grid flex-1 gap-3 lg:grid-cols-2 lg:auto-rows-fr">

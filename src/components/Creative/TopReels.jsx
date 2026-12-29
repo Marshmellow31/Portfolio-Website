@@ -24,7 +24,7 @@ export default function TopReels({ reels, instagramUrl, syncedAt }) {
             Short-form automotive cinema that resonated across Instagram's algorithm. Tap any card to watch directly on Instagram.
           </p>
         </div>
-        <div className="flex items-center gap-2.5 rounded-full border border-border bg-surface/50 px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-text-dim">
+        <div className="flex items-center gap-2.5 rounded-full border border-border bg-surface/50 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-text-dim">
           <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
           <span>Synced {syncedAt}</span>
         </div>
@@ -72,19 +72,19 @@ export default function TopReels({ reels, instagramUrl, syncedAt }) {
 
                 <div className="flex items-center gap-2">
                   {index === 0 && (
-                    <span className="hidden rounded-full border border-amber-400/40 bg-amber-400/15 px-2.5 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-amber-300 sm:inline-block">
+                    <span className="hidden rounded-full border border-amber-400/40 bg-amber-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-300 sm:inline-block">
                       Flagship
                     </span>
                   )}
                   <div className="grid size-8 place-items-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 md:size-9">
-                    <FaPlay className="ml-0.5 text-[9px] text-white/90" aria-hidden="true" />
+                    <FaPlay className="ml-0.5 text-[10px] text-white/90" aria-hidden="true" />
                   </div>
                 </div>
               </div>
 
               {/* Bottom Content Bar */}
               <div className="relative z-10 p-3.5 md:p-5">
-                <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] md:text-[10px]">
+                <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] md:text-[10px]">
                   <span className="font-semibold text-white">{reel.views}</span>
                   <span className="text-white/30" aria-hidden="true">•</span>
                   <span className="text-white/60">{reel.date}</span>
@@ -97,7 +97,7 @@ export default function TopReels({ reels, instagramUrl, syncedAt }) {
                 </p>
                 
                 {/* Watch Indicator */}
-                <div className="mt-3 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/40 transition-colors group-hover:text-white">
+                <div className="mt-3 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 transition-colors group-hover:text-white">
                   <span>Watch on Instagram</span>
                   <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
                 </div>

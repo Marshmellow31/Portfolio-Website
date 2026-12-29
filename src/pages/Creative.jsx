@@ -101,7 +101,7 @@ export default function Creative() {
                 rel="noopener noreferrer"
                 className="group flex min-h-40 flex-col justify-between bg-bg p-8 no-underline transition-colors hover:bg-white/[0.03] md:p-10"
               >
-                <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-text-dim">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-text-dim">
                   <span>Collab 0{index + 1}</span>
                   <FaExternalLinkAlt className="text-xs text-text-faint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text-bright" aria-hidden="true" />
                 </div>
@@ -109,7 +109,7 @@ export default function Creative() {
                   <h3 className="m-0 text-2xl font-bold tracking-tight text-text transition-colors group-hover:text-text-bright md:text-3xl">
                     {collab.name}
                   </h3>
-                  <span className="mt-2 block font-mono text-[9px] uppercase tracking-[0.14em] text-text-muted">
+                  <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
                     Automotive Partnership · Campaign Production
                   </span>
                 </div>

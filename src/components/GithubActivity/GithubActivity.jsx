@@ -1,7 +1,7 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
+import { useInView } from 'framer-motion';
 
 const GITHUB_USER = 'Marshmellow31';
-const POLL_INTERVAL = 60 * 1000; // refetch every minute for near-real-time updates
 
 // GitHub's actual green contribution scale
 const LEVEL_COLORS = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'];
@@ -13,15 +13,19 @@ export default function GithubActivity() {
   const [error, setError] = useState(false);
   const [hovered, setHovered] = useState(null);
 
-  useEffect(() => {
-    let hasLoaded = false;
+  /* A year of history doesn't change while someone reads the page, so fetch it
+     once, when the section is about to appear. */
+  const sectionRef = useRef(null);
+  const near = useInView(sectionRef, { margin: '600px 0px', once: true });
 
-    async function load() {
-      const controller = new AbortController();
+  useEffect(() => {
+    if (!near) return undefined;
+    const controller = new AbortController();
+    (async () => {
       try {
         const res = await fetch(
           `https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`,
-          { cache: 'no-store', signal: controller.signal }
+          { signal: controller.signal }
         );
         if (!res.ok) throw new Error('bad response');
         const data = await res.json();
@@ -40,25 +44,12 @@ export default function GithubActivity() {
         setWeeks(byWeek);
         setTotal(sum);
         setError(false);
-        hasLoaded = true;
       } catch {
-        setError((prev) => (hasLoaded ? prev : true));
+        if (!controller.signal.aborted) setError(true);
       }
-      return controller;
-    }
-
-    const controllers = [];
-    load().then((c) => controllers.push(c));
-    const interval = setInterval(() => load().then((c) => controllers.push(c)), POLL_INTERVAL);
-    const onFocus = () => load().then((c) => controllers.push(c));
-    window.addEventListener('focus', onFocus);
-
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('focus', onFocus);
-      controllers.forEach((c) => c.abort());
-    };
-  }, []);
+    })();
+    return () => controller.abort();
+  }, [near]);
 
   const monthLabels = useMemo(() => {
     if (!weeks) return [];
@@ -82,7 +73,7 @@ export default function GithubActivity() {
   if (error && !weeks) return null;
 
   return (
-    <section id="activity" className="section-pad border-b border-border">
+    <section id="activity" ref={sectionRef} className="section-pad border-b border-border">
       <div className="mb-[clamp(32px,4vw,56px)]">
         <div className="mono-label mb-4">07 — Shipping cadence</div>
         <div className="flex items-baseline justify-between flex-wrap gap-4">
@@ -120,7 +111,7 @@ export default function GithubActivity() {
               {monthLabels.map(({ index, label }) => (
                 <span
                   key={index}
-                  className="font-mono text-[8px] sm:text-[10px] md:text-[12px] text-text-faint whitespace-nowrap"
+                  className="font-mono text-[10px] sm:text-[10px] md:text-[12px] text-text-faint whitespace-nowrap"
                   style={{ gridColumnStart: index + 1 }}
                 >
                   {label}

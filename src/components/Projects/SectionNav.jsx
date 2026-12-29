@@ -74,7 +74,7 @@ export default function SectionNav({ items }) {
         aria-label="Project sections"
         className="flex items-stretch gap-6 md:gap-9 overflow-x-auto hide-scrollbar"
       >
-        <span className="hidden md:flex items-center shrink-0 font-mono text-[9px] tracking-[.24em] uppercase text-text-faint pr-1">
+        <span className="hidden md:flex items-center shrink-0 font-mono text-[10px] tracking-[.24em] uppercase text-text-faint pr-1">
           Jump to
         </span>
         {items.map((item) => {
@@ -88,13 +88,13 @@ export default function SectionNav({ items }) {
                 isActive ? 'text-text-bright' : 'text-text-dim hover:text-text'
               } transition-colors`}
             >
-              <span className="font-mono text-[9px] tracking-[.16em] text-text-faint tabular-nums">
+              <span className="font-mono text-[10px] tracking-[.16em] text-text-faint tabular-nums">
                 {item.number}
               </span>
               <span className="font-mono text-[11px] tracking-[.16em] uppercase whitespace-nowrap">
                 {item.label}
               </span>
-              <span className="font-mono text-[9px] text-text-faint tabular-nums">
+              <span className="font-mono text-[10px] text-text-faint tabular-nums">
                 {item.count}
               </span>
               {/* underline instead of a pill — reads as an index, not a toolbar */}

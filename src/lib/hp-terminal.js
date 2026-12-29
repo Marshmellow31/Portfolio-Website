@@ -11,26 +11,28 @@
   const SKILLS = {
     Languages: 'TypeScript, JavaScript, Python, C++, Java, Dart, Kotlin, SQL',
     Frontend: 'React 19, Next.js, Svelte 5, Tailwind CSS, Framer Motion, Three.js',
-    Backend: 'Node.js, Express, Firebase, MySQL, REST APIs',
+    Backend: 'Node.js, Express, Supabase, PostgreSQL, Firebase, MySQL',
     Mobile: 'Android (Kotlin), Flutter, PWA, Capacitor',
     'AI/ML': 'Ollama, Claude API, Gemini Vision, Whisper STT, Embeddings',
     Tools: 'Git, GitHub Actions, Vercel, Docker, Vitest, ESLint',
   };
   const PROJECTS = [
-    ['PayMatrix', 'AI-powered group expense platform — live in production'],
+    ['paymatrix', 'Shared expenses on web and Android — live'],
     ['Ascend', 'Gamified productivity PWA'],
     ['PlayHub', 'Court booking app with payments'],
-    ['Mann Beauty', 'Loyalty CRM a salon uses daily'],
+    ['Mann Beauty', 'Salon loyalty PWA and admin CRM'],
     ['Bhumi Developers', 'Corporate real-estate site'],
     ['BD Buildcon', 'Industrial EPC contractor site'],
     ['PickleRage', 'Sports venue marketing site'],
     ['Navigator+', 'Native Android GPS dashboard'],
+    ['GPS-Denied Nav', 'LiDAR odometry recovery research'],
   ];
   const OPEN_MAP = {
     paymatrix: 'https://paymatrixapp.online/',
     ascend: 'https://ascend-iota-lac.vercel.app/',
-    picklerage: 'https://github.com/Marshmellow31/PickleRage-website',
-    mann: 'https://github.com/Marshmellow31/Mann-beauty-parlour',
+    picklerage: 'https://www.picklerage.in/',
+    buildcon: 'https://www.bdbuildcon.com/',
+    bhumi: 'https://www.bhumidevelopers.co.in/',
   };
   const LINKS = {
     github: 'https://github.com/Marshmellow31',
@@ -42,7 +44,7 @@
     ['about', 'a short bio'],
     ['skills', 'grouped tech stack'],
     ['projects', 'featured projects'],
-    ['open <name>', 'open a project (paymatrix, ascend, picklerage, mann)'],
+    ['open <name>', 'open a project (paymatrix, buildcon, bhumi, picklerage, ascend)'],
     ['github', 'open GitHub profile'],
     ['linkedin', 'open LinkedIn profile'],
     ['email', 'send me an email'],

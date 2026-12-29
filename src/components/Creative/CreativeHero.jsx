@@ -287,7 +287,7 @@ export default function CreativeHero({ instagramHandle, instagramUrl }) {
           </div>
 
           {/* Floating tactile guidance at bottom of the square */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.14em] text-white/45">
+          <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
             <span>
               {touchFeedback || (interactiveMode === 'move' ? 'Drag to move anchor · Pinch to zoom' : '1-finger orbit · Pinch to zoom')}
             </span>
@@ -311,7 +311,7 @@ export default function CreativeHero({ instagramHandle, instagramUrl }) {
         {/* Top Header / Masthead */}
         <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-start">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.24em] text-white/60 md:text-[10px]">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-white/60 md:text-[10px]">
               <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
               <span>Automotive Creator · Digital Cinema</span>
             </div>
@@ -398,7 +398,7 @@ export default function CreativeHero({ instagramHandle, instagramUrl }) {
                     type="button"
                     onClick={() => handleSelectFinish('premium')}
                     aria-pressed={activeFinish === 'premium'}
-                    className={`inline-flex min-h-6 sm:min-h-7 items-center rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.14em] cursor-pointer transition-all ${
+                    className={`inline-flex min-h-6 sm:min-h-7 items-center rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[10px] uppercase tracking-[0.14em] cursor-pointer transition-all ${
                       activeFinish === 'premium'
                         ? 'bg-white text-black font-semibold shadow-sm'
                         : 'bg-transparent text-white/55 hover:text-white hover:bg-white/10'
@@ -410,7 +410,7 @@ export default function CreativeHero({ instagramHandle, instagramUrl }) {
                     type="button"
                     onClick={() => handleSelectFinish('black')}
                     aria-pressed={activeFinish === 'black'}
-                    className={`inline-flex min-h-6 sm:min-h-7 items-center rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.14em] cursor-pointer transition-all ${
+                    className={`inline-flex min-h-6 sm:min-h-7 items-center rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[10px] uppercase tracking-[0.14em] cursor-pointer transition-all ${
                       activeFinish === 'black'
                         ? 'bg-white text-black font-semibold shadow-sm'
                         : 'bg-transparent text-white/55 hover:text-white hover:bg-white/10'
@@ -426,7 +426,7 @@ export default function CreativeHero({ instagramHandle, instagramUrl }) {
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pointer-events-auto inline-flex min-h-6 sm:min-h-7 items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] text-black no-underline shadow-md transition-transform hover:scale-[1.02] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="pointer-events-auto inline-flex min-h-6 sm:min-h-7 items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-black no-underline shadow-md transition-transform hover:scale-[1.02] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <FaInstagram className="text-[10px] sm:text-xs" aria-hidden="true" />
                 <span>{instagramHandle}</span>

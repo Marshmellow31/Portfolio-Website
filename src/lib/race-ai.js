@@ -80,29 +80,35 @@ const COLORS = [
   ['#6f7b8c', '#e8eaed'],
 ];
 
+/* Where a grid slot sits. Slot 0 is pole. */
+export const GRID_SLOT = 4;   // the player lines up fifth, with cars to chase
+export function gridSlot(circuit, slot) {
+  const L = circuit.lapLength;
+  const s = circuit.startIndex * circuit.step - 12 - slot * 9;
+  return { s: ((s % L) + L) % L, lat: (slot % 2 ? 1 : -1) * 3.6 };
+}
+
 /* Build the rival field. Grid slots run backwards from the line,
    staggered left/right like a real standing start. */
 export function createField(circuit, count, topSpeed) {
   const ref = raceReference(circuit);
-  const startS = circuit.startIndex * circuit.step;
   return Array.from({ length: count }, (_, i) => {
-    const row = i + 1;                            // player starts on pole slot 0
+    const slot = gridSlot(circuit, i < GRID_SLOT ? i : i + 1);
     const [color, helmet] = COLORS[i % COLORS.length];
     const ai = {
       id: i,
       name: NAMES[i % NAMES.length],
       color, helmet,
       // grid slot: 9 units of stagger per row, alternating sides
-      s: startS - 12 - row * 9,
-      lat: (row % 2 ? 1 : -1) * 3.6,
+      s: slot.s,
+      lat: slot.lat,
       v: 0,
       // everyone starts behind the line, so the grid-to-line crossing takes
       // them from -1 to 0 — lap 0 means "on lap 1". The player uses the same
       // convention, otherwise the field would score a full lap on the rivals.
       lap: -1,
-      lastS: startS - 12 - row * 9,
       // personality
-      pace: (0.97 + (i % 5) * 0.014) * (circuit.def.aiPace || 1),
+      pace: (0.94 + ((i * 3) % 7) * 0.011) * (circuit.def.aiPace || 1),
       aggression: 0.35 + ((i * 7) % 10) / 14,
       wobble: 0.5 + ((i * 3) % 7) / 8,
       phase: i * 1.7,
@@ -155,31 +161,36 @@ export function stepRival(ai, circuit, dt, traffic, t) {
   /* ── target line, plus a personal drift off the ideal ── */
   let lat = ref.line[idx] + Math.sin(t * 0.23 * ai.wobble + ai.phase) * 1.2;
 
-  /* ── traffic: slow for a car ahead, pull out to pass ── */
-  let blocked = 0, dodge = 0;
+  /* ── traffic: find the car ahead, pick a side and commit to the pass ── */
+  const half = circuit.get(idx).half;
+  const edge = half - 1.6;
+  let ahead = null, aheadGap = 34, beside = 0;
   for (const o of traffic) {
     if (o === ai) continue;
     let gap = o.s - ai.s;
     if (gap < -lapLength / 2) gap += lapLength;
     if (gap > lapLength / 2) gap -= lapLength;
-    if (gap < -6 || gap > 46) continue;
     const dLat = o.lat - ai.lat;
-    if (gap > 0 && Math.abs(dLat) < 4.2) {
-      // directly behind: match pace until there's room, then commit
-      const close = 1 - gap / 46;
-      blocked = Math.max(blocked, close * (1 - ai.aggression * 0.55));
-      const room = circuit.get(idx).half - 3.5;
-      const side = o.lat > 0 ? -1 : 1;
-      dodge += side * Math.min(room, 6.5) * close * (0.4 + ai.aggression);
-    } else if (Math.abs(gap) < 7 && Math.abs(dLat) < 4.6) {
-      // side by side: leave racing room
-      dodge += (dLat > 0 ? -1 : 1) * 3.4;
-    }
+    if (Math.abs(gap) < 6.5 && Math.abs(dLat) < 4.4) beside += (dLat > 0 ? -1 : 1) * (4.4 - Math.abs(dLat));
+    if (gap > 0 && gap < aheadGap) { ahead = o; aheadGap = gap; }
   }
-  lat += dodge;
-  const half = circuit.get(idx).half;
-  lat = Math.max(-half + 1.6, Math.min(half - 1.6, lat));
-  if (blocked > 0) target *= 1 - blocked * 0.42;
+  if (ahead && target > ahead.v + 0.2) {
+    if (ai.passing !== ahead) {
+      ai.passing = ahead;
+      // whichever side of them has more road
+      ai.passSide = ahead.lat > 0 ? -1 : 1;
+    }
+    const wide = ahead.lat + ai.passSide * 4.4;
+    if (Math.abs(wide) > edge) ai.passSide *= -1;
+    const commit = Math.min(1, (34 - aheadGap) / 14);
+    lat += (ahead.lat + ai.passSide * 4.4 - lat) * commit;
+    target *= 1 + ai.aggression * 0.03;      // the tow
+  } else if (!ahead) ai.passing = null;
+  // still right behind them: match their speed instead of driving through
+  if (ahead && aheadGap < 9 && Math.abs(ahead.lat - ai.lat) < 2.4) {
+    target = Math.min(target, ahead.v * (aheadGap < 6 ? 0.96 : 1));
+  }
+  lat = Math.max(-edge, Math.min(edge, lat + beside));
 
   /* ── longitudinal response ── */
   const dv = target - ai.v;

@@ -1,4 +1,210 @@
 {
+  "/projects/paymatrix/2026-12/cover.webp": {
+    "w": 1600,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/paymatrix/2026-12/cover-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/paymatrix/2026-12/cover-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/paymatrix/2026-12/cover-1200.webp"
+      }
+    ]
+  },
+  "/projects/paymatrix/2026-12/home.webp": {
+    "w": 780,
+    "h": 1608,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/paymatrix/2026-12/home-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/paymatrix/2026-12/home-768.webp"
+      }
+    ]
+  },
+  "/projects/paymatrix/2026-12/group.webp": {
+    "w": 780,
+    "h": 1608,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/paymatrix/2026-12/group-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/paymatrix/2026-12/group-768.webp"
+      }
+    ]
+  },
+  "/projects/paymatrix/2026-12/balances.webp": {
+    "w": 780,
+    "h": 1608,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/paymatrix/2026-12/balances-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/paymatrix/2026-12/balances-768.webp"
+      }
+    ]
+  },
+  "/projects/paymatrix/2026-12/insights.webp": {
+    "w": 780,
+    "h": 1608,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/paymatrix/2026-12/insights-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/paymatrix/2026-12/insights-768.webp"
+      }
+    ]
+  },
+  "/projects/lidar-recovery/02-operating-points.webp": {
+    "w": 1880,
+    "h": 1430,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/lidar-recovery/02-operating-points-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/lidar-recovery/02-operating-points-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/lidar-recovery/02-operating-points-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/lidar-recovery/02-operating-points-1600.webp"
+      }
+    ]
+  },
+  "/projects/lidar-recovery/01-corridor.webp": {
+    "w": 1625,
+    "h": 494,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/lidar-recovery/01-corridor-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/lidar-recovery/01-corridor-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/lidar-recovery/01-corridor-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/lidar-recovery/01-corridor-1600.webp"
+      }
+    ]
+  },
+  "/projects/lidar-recovery/03-strata.webp": {
+    "w": 1880,
+    "h": 1430,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/lidar-recovery/03-strata-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/lidar-recovery/03-strata-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/lidar-recovery/03-strata-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/lidar-recovery/03-strata-1600.webp"
+      }
+    ]
+  },
+  "/projects/smart-rag/01.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/smart-rag/01-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/smart-rag/01-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/smart-rag/01-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/smart-rag/01-1600.webp"
+      }
+    ]
+  },
+  "/projects/smart-rag/02.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/smart-rag/02-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/smart-rag/02-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/smart-rag/02-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/smart-rag/02-1600.webp"
+      }
+    ]
+  },
+  "/projects/smart-rag/03.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/smart-rag/03-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/smart-rag/03-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/smart-rag/03-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/smart-rag/03-1600.webp"
+      }
+    ]
+  },
   "/projects/counter-uas-research-white.webp": {
     "w": 1672,
     "h": 941,
@@ -20,26 +226,6 @@
         "file": "/projects/counter-uas-research-white-1600.webp"
       }
     ]
-  },
-  "/projects/paymatrix/01-hero-20261115-960.webp": {
-    "w": 960,
-    "h": 600
-  },
-  "/projects/paymatrix/02-scan-20261115-640.webp": {
-    "w": 640,
-    "h": 800
-  },
-  "/projects/paymatrix/03-split-20261115-640.webp": {
-    "w": 640,
-    "h": 800
-  },
-  "/projects/paymatrix/04-balances-20261115-640.webp": {
-    "w": 640,
-    "h": 800
-  },
-  "/projects/paymatrix/05-upi-20261115-640.webp": {
-    "w": 640,
-    "h": 800
   },
   "/projects/podium/11-form-builder-desktop.webp": {
     "w": 1430,
@@ -567,6 +753,116 @@
       }
     ]
   },
+  "/projects/bd-buildcon/01-home.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/bd-buildcon/01-home-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/bd-buildcon/01-home-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/bd-buildcon/01-home-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/bd-buildcon/01-home-1600.webp"
+      }
+    ]
+  },
+  "/projects/bd-buildcon/02-build-sequence.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/bd-buildcon/02-build-sequence-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/bd-buildcon/02-build-sequence-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/bd-buildcon/02-build-sequence-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/bd-buildcon/02-build-sequence-1600.webp"
+      }
+    ]
+  },
+  "/projects/bd-buildcon/03-projects.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/bd-buildcon/03-projects-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/bd-buildcon/03-projects-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/bd-buildcon/03-projects-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/bd-buildcon/03-projects-1600.webp"
+      }
+    ]
+  },
+  "/projects/bd-buildcon/04-structure-phase.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/bd-buildcon/04-structure-phase-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/bd-buildcon/04-structure-phase-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/bd-buildcon/04-structure-phase-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/bd-buildcon/04-structure-phase-1600.webp"
+      }
+    ]
+  },
+  "/projects/bd-buildcon/05-services.webp": {
+    "w": 1920,
+    "h": 1200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/bd-buildcon/05-services-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/bd-buildcon/05-services-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/bd-buildcon/05-services-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/bd-buildcon/05-services-1600.webp"
+      }
+    ]
+  },
   "/projects/playhub/01.webp": {
     "w": 378,
     "h": 820
@@ -797,39 +1093,77 @@
     "w": 403,
     "h": 908
   },
-  "/projects/academic/blockchain-audit.png": {
-    "w": 1272,
-    "h": 716,
+  "/projects/academic/blockchain-home-2026.webp": {
+    "w": 1800,
+    "h": 1125
+  },
+  "/projects/academic/blockchain-fraud.webp": {
+    "w": 1800,
+    "h": 1125,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/academic/blockchain-audit-480.webp"
+        "file": "/projects/academic/blockchain-fraud-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/academic/blockchain-audit-768.webp"
+        "file": "/projects/academic/blockchain-fraud-768.webp"
       },
       {
         "w": 1200,
-        "file": "/projects/academic/blockchain-audit-1200.webp"
+        "file": "/projects/academic/blockchain-fraud-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/academic/blockchain-fraud-1600.webp"
       }
     ]
   },
-  "/projects/academic/airline-boarding.png": {
-    "w": 1265,
-    "h": 712,
+  "/projects/academic/airline-home-2026.webp": {
+    "w": 1800,
+    "h": 1125
+  },
+  "/projects/academic/airline-status.webp": {
+    "w": 1800,
+    "h": 1125,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/academic/airline-boarding-480.webp"
+        "file": "/projects/academic/airline-status-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/academic/airline-boarding-768.webp"
+        "file": "/projects/academic/airline-status-768.webp"
       },
       {
         "w": 1200,
-        "file": "/projects/academic/airline-boarding-1200.webp"
+        "file": "/projects/academic/airline-status-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/academic/airline-status-1600.webp"
+      }
+    ]
+  },
+  "/projects/academic/drone-breach.webp": {
+    "w": 1800,
+    "h": 1125,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/academic/drone-breach-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/academic/drone-breach-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/academic/drone-breach-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/academic/drone-breach-1600.webp"
       }
     ]
   },
@@ -851,30 +1185,76 @@
       }
     ]
   },
-  "/projects/harekrishna.webp": {
-    "w": 1902,
-    "h": 910,
+  "/projects/hare-krishna/01-home.webp": {
+    "w": 2160,
+    "h": 1350,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/harekrishna-480.webp"
+        "file": "/projects/hare-krishna/01-home-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/harekrishna-768.webp"
+        "file": "/projects/hare-krishna/01-home-768.webp"
       },
       {
         "w": 1200,
-        "file": "/projects/harekrishna-1200.webp"
+        "file": "/projects/hare-krishna/01-home-1200.webp"
       },
       {
         "w": 1600,
-        "file": "/projects/harekrishna-1600.webp"
+        "file": "/projects/hare-krishna/01-home-1600.webp"
       }
     ]
   },
-  "/projects/tasteofpunjab.webp": {
-    "w": 377,
-    "h": 819
+  "/projects/hare-krishna/02-thalis.webp": {
+    "w": 2160,
+    "h": 1350,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/hare-krishna/02-thalis-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/hare-krishna/02-thalis-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/hare-krishna/02-thalis-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/hare-krishna/02-thalis-1600.webp"
+      }
+    ]
+  },
+  "/projects/taste-of-punjab/01.webp": {
+    "w": 780,
+    "h": 1688,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/taste-of-punjab/01-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/taste-of-punjab/01-768.webp"
+      }
+    ]
+  },
+  "/projects/taste-of-punjab/02.webp": {
+    "w": 780,
+    "h": 1688,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/taste-of-punjab/02-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/taste-of-punjab/02-768.webp"
+      }
+    ]
   }
 }

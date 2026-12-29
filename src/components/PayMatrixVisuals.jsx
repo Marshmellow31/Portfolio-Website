@@ -3,14 +3,15 @@ import {
   FiDivide, FiRepeat, FiWifiOff, FiRadio, FiEyeOff, FiCheckCircle,
 } from 'react-icons/fi';
 import { Reveal, CountUp } from './Reveal/Reveal';
+import PayMatrixScreens from './PayMatrixScreens';
 
 /* Visual case-study body for paymatrix: numbers, one worked example, one flow,
    and icon tiles. Replaces the paragraph-heavy sections on this page only. */
 
 const stats = [
-  { n: 427, label: 'commits' },
-  { n: 56, label: 'DB migrations' },
-  { n: 117, label: 'test files' },
+  { n: 529, label: 'commits' },
+  { n: 84, label: 'DB migrations' },
+  { n: 161, label: 'test files' },
   { n: 3, label: 'languages · EN HI GU' },
 ];
 
@@ -39,6 +40,13 @@ const tiles = [
   { Icon: FiCheckCircle, label: 'You confirm payment' },
 ];
 
+const team = [
+  ['Harshil Patel', 'Web and Android'],
+  ['Yash Sejani', 'Backend and offline sync'],
+  ['Meet Kapadia', 'Admin panel'],
+  ['Shubham Chhatbar', 'Security'],
+];
+
 const label = 'font-mono text-[11px] tracking-[.18em] uppercase text-text-dim';
 
 export default function PayMatrixVisuals() {
@@ -57,6 +65,8 @@ export default function PayMatrixVisuals() {
           ))}
         </div>
       </Reveal>
+
+      <PayMatrixScreens />
 
       {/* ── One worked example ── */}
       <Reveal>
@@ -106,6 +116,19 @@ export default function PayMatrixVisuals() {
             <li key={l} className="flex items-center gap-4 bg-bg p-5 sm:p-7">
               <Icon className="shrink-0 text-[24px] text-text" aria-hidden="true" />
               <span className="text-[14px] font-medium text-text sm:text-[16px]">{l}</span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      {/* ── Team ── */}
+      <Reveal>
+        <div className={`${label} mb-6`}>Built by four people</div>
+        <ul className="m-0 grid list-none gap-px border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map(([name, part]) => (
+            <li key={name} className="bg-bg p-5 sm:p-6">
+              <div className="text-[16px] font-semibold text-text-bright">{name}</div>
+              <div className="mt-1 text-[13.5px] text-text-muted">{part}</div>
             </li>
           ))}
         </ul>

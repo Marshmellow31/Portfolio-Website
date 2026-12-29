@@ -7,6 +7,7 @@ import { FaGithub } from 'react-icons/fa';
 import { FaInstagram } from 'react-icons/fa6';
 import { selectedWork, getProjectBySlug } from '../data/portfolio';
 import { Reveal } from '../components/Reveal/Reveal';
+import galleryImages from '../data/gallery-images.json';
 import CaseImage from '../components/CaseImage/CaseImage';
 import GalleryImage from '../components/GalleryImage';
 import PayMatrixAvailability from '../components/PayMatrixAvailability';
@@ -54,6 +55,8 @@ export default function ProjectDetail() {
      treatment: the frames already contain the title, meta and per-feature
      copy, so the page hides the markup that would say it a second time. */
   const frames = project.frames;
+  /* Phone screens at half the page width are blown up past their own size. */
+  const portrait = restImages.length > 0 && restImages.every((src) => galleryImages[src]?.h > galleryImages[src]?.w * 1.3);
 
   return (
     <div className="min-h-screen">
@@ -73,7 +76,7 @@ export default function ProjectDetail() {
               <div className="w-10 h-px bg-text" />
               <span className="mono-label whitespace-nowrap">Case Study — {project.num} / {String(selectedWork.length).padStart(2, '0')}</span>
               {(project.live || project.statusLabel) && (
-                <span className={`font-mono text-[9px] tracking-[.14em] whitespace-nowrap rounded-[3px] px-[7px] py-[2px] ${project.live ? 'text-bg bg-text' : 'text-text-muted border border-border-strong'}`}>
+                <span className={`font-mono text-[10px] tracking-[.14em] whitespace-nowrap rounded-[3px] px-[7px] py-[2px] ${project.live ? 'text-bg bg-text' : 'text-text-muted border border-border-strong'}`}>
                   {project.live ? 'LIVE' : project.statusLabel}
                 </span>
               )}
@@ -345,11 +348,11 @@ export default function ProjectDetail() {
           <Reveal className="mb-8">
             <div className="mono-label">In Detail</div>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className={portrait ? 'grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-4' : 'grid gap-6 md:grid-cols-2'}>
             {restImages.map((src, i) => (
               <Reveal
                 key={src}
-                className={restImages.length % 2 !== 0 && i === restImages.length - 1 ? 'md:col-span-2' : ''}
+                className={!portrait && restImages.length % 2 !== 0 && i === restImages.length - 1 ? 'md:col-span-2' : ''}
               >
                 <div className="rounded-xl overflow-hidden border border-border bg-surface">
                   <GalleryImage

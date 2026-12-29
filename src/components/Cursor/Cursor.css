@@ -1,0 +1,70 @@
+.hp-cursor-layer { display: none; }
+
+.hp-cursor .hp-cursor-layer { display: block; }
+
+/* The system cursor only goes away while ours is on screen. */
+.hp-cursor,
+.hp-cursor body,
+.hp-cursor body * { cursor: none !important; }
+
+.hp-cursor-ring,
+.hp-cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Difference keeps the ring readable on white buttons and screenshots. */
+.hp-cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.hp-cursor-ring[data-mode='wrap'],
+.hp-cursor-ring[data-mode='large'] { border-color: rgba(255, 255, 255, .95); }
+
+.hp-cursor-ring[data-mode='label'] {
+  border-color: transparent;
+  background: #f7f7f8;
+  mix-blend-mode: normal;
+}
+
+.hp-cursor-ring span {
+  color: #0a0a0b;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(.7);
+  transition: opacity .15s ease, transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+
+.hp-cursor-ring[data-mode='label'] span { opacity: 1; transform: none; }
+
+.hp-cursor-dot { mix-blend-mode: difference; }
+
+.hp-cursor-dot i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+.hp-cursor-dot[data-down='true'] i { transform: scale(.6); }
+
+/* The label or the wrapped control already marks the spot; a dot would cover its text. */
+.hp-cursor-ring[data-mode='wrap'] + .hp-cursor-dot i,
+.hp-cursor-ring[data-mode='label'] + .hp-cursor-dot i { transform: scale(0); }

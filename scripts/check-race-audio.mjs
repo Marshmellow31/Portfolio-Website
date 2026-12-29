@@ -9,8 +9,11 @@ export async function checkRaceAudio(OfflineContext = globalThis.OfflineAudioCon
     ['high-rpm', { rpm: 1, speed: 92, gear: 8, onRoad: true, throttle: true }],
     ['drift', { mode: 'drift', rpm: 0.7, speed: 25, gear: 3, onRoad: true, slip: 0.8, drifting: true }],
     ['gravel', { rpm: 0.5, speed: 30, gear: 3, onRoad: false }],
+    ['kerb', { rpm: 0.6, speed: 60, gear: 6, onRoad: true, throttle: true, kerb: true }],
+    ['traffic', { rpm: 0.9, speed: 80, gear: 8, onRoad: true, throttle: true, rivals: [{ distance: 4, pan: -0.8, closing: 12, rpm: 0.9 }, { distance: 9, pan: 0.6, closing: -8, rpm: 0.7 }] }],
+    ['finish', { rpm: 0.4, speed: 60, gear: 6, onRoad: true, cue: { id: 1, kind: 'finish' } }],
     ['impact', { rpm: 0.3, speed: 20, gear: 2, onRoad: true }],
-    ['countdown', { rpm: 0, speed: 0, gear: 1, onRoad: true, phase: 'countdown', countdown: 3 }],
+    ['countdown', { rpm: 0, speed: 0, gear: 1, onRoad: true, phase: 'countdown', lights: 1 }],
     ['muted', { rpm: 1, speed: 90, gear: 8, onRoad: true, throttle: true }],
   ];
   const results = [];

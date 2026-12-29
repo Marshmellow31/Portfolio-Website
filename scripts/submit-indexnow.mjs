@@ -11,7 +11,7 @@ if (!verification.ok || (await verification.text()).trim() !== key) {
 }
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const current = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-const legacy = ['/drive', '/playground', '/projects/no-fly-zone-simulator'].map(route => SITE_URL + route);
+const legacy = ['/drive', '/playground', '/model', '/projects/no-fly-zone-simulator'].map(route => SITE_URL + route);
 const urlList = [...new Set([...current, ...legacy])];
 if (!urlList.length || urlList.some(url => new URL(url).origin !== SITE_URL)) throw new Error('Invalid submission URLs.');
 const response = await fetch('https://api.indexnow.org/indexnow', {

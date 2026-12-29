@@ -19,7 +19,6 @@ import { fileURLToPath } from 'node:url';
 import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION, OG_IMAGE, AUTHOR, PORTRAIT } from '../site.config.mjs';
 import { selectedWork, workHistory } from '../src/data/portfolio.js';
 import { blogPosts } from '../src/data/blog.js';
-import { vehicleModels } from '../src/data/models.js';
 import { creativeDescription, creatorViewsLabel, creatorViewsMinimum, creatorViewsUpdatedAt, projectsDescription, projectSchema, raceDescription } from '../src/data/seo.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -404,22 +403,6 @@ const routes = [
           ],
         },
       ],
-    },
-  },
-  {
-    path: '/model', priority: 0.7,
-    title: 'Interactive Vehicle Models',
-    description: 'Explore and download local 3D models of the Toyota Fortuner and Mahindra XUV 7XO.',
-    lastmod: lastmodOf('src/pages/Models.jsx', 'src/data/models.js'),
-    body: `<h1>Interactive Vehicle Models</h1>
-<p>A curated shelf of interactive machines.</p>
-<ol>${vehicleModels.map((model) => `<li><a href="${esc(model.viewerUrl)}">${esc(model.maker)} ${esc(model.name)}</a> — ${esc(model.kind)}</li>`).join('')}</ol>`,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: 'Interactive Vehicle Models',
-      url: `${SITE_URL}/model`,
-      hasPart: vehicleModels.map((model) => ({ '@type': '3DModel', name: `${model.maker} ${model.name}`, url: model.viewerUrl })),
     },
   },
   {

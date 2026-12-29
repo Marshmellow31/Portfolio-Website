@@ -14,7 +14,7 @@ const indexingHeaders = (deployment.headers || []).filter(rule =>
   rule.headers.some(header => /^x-robots-tag$/i.test(header.key) && /\b(noindex|none)\b/i.test(header.value)));
 // These expressions mirror the regex-style sources currently used in vercel.json.
 const matchesPath = (source, route) => new RegExp(`^(?:${source})$`).test(route);
-for (const oldPath of ['/drive', '/playground', '/projects/no-fly-zone-simulator']) {
+for (const oldPath of ['/drive', '/playground', '/model', '/projects/no-fly-zone-simulator']) {
   const redirect = deployment.redirects.find(rule => rule.source === oldPath);
   assert(redirect?.permanent && urls.includes(SITE_URL + redirect.destination), `legacy redirect: ${oldPath}`);
   assert(!urls.includes(SITE_URL + oldPath), `redirected URL in sitemap: ${oldPath}`);

@@ -10,7 +10,6 @@ const nm = (pkgs) => new RegExp(`node_modules[\\\\/](${pkgs})[\\\\/]`)
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  assetsInclude: ['**/*.glb'],
   build: {
     chunkSizeWarningLimit: 1000,
     rollupOptions: {

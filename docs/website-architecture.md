@@ -16,7 +16,7 @@ flowchart TB
     Identity[site.config.mjs: identity and canonical origin]
     Content[src/data: projects, posts, testimonials, creator snapshot, models]
     UI[src/pages and src/components]
-    Assets[public: images, PDFs, GLBs, audio, iframe runtime]
+    Assets[public: images, PDFs, audio, iframe runtime]
   end
   subgraph Build[Node.js build pipeline]
     Images[Sharp: gallery image optimization]
@@ -36,7 +36,7 @@ flowchart TB
   Host --> Crawlers[Search crawlers and social preview fetchers]
   Host --> Agents[AI search and agent fetchers]
   Browser --> React[React 19, Router, Lenis, shared shell]
-  React --> Pages[Lazy page chunks: Home, Projects, Blog, Creative, Models, Contact, Race]
+  React --> Pages[Lazy page chunks: Home, Projects, Blog, Creative, Contact, Race]
   Pages --> Local[Browser memory and localStorage]
   Pages --> External[External services and hosted media]
 ```
@@ -52,7 +52,7 @@ flowchart TB
 | Framer Motion 12 | Reveals, transitions, counters, spring scroll progress and motion preferences |
 | Lenis | Smooth scrolling and route/section scrolling |
 | GSAP | Animated mobile navigation; separated from core bundles |
-| Three.js | WebGL scenes, model loading, race geometry, camera and lighting |
+| Three.js | WebGL scenes, race geometry, camera and lighting |
 | React Three Fiber | React-managed 3D canvas for race and driving teaser |
 | Mermaid | Interactive paymatrix architecture diagrams inside its case study |
 | React Icons | Interface and technology icons |
@@ -71,7 +71,6 @@ Dependency versions above identify declared major versions, not a lockfile audit
 | Projects | `/projects` | 16 case-study cards in five categories; project/live/category counts and year range | 200 |
 | Blog | `/blog` | Five articles with tags, publication dates, reading times and excerpts | 200 |
 | Creative | `/creative` | Automotive creator profile, interactive Bullet 350, audience snapshot, top reels, brand collaborations and email collaboration CTA | 200 |
-| Models | `/model` | Local vehicle selector, interactive Fortuner/XUV 7XO viewer, GLB downloads and official source links | **404; local route exists** |
 | Contact | `/contact` | Intro/location text, social links, contact form with inquiry category | 200 |
 | Download CV | `/resume.pdf` | Downloads/opens the static resume PDF; not a React tab | Not checked |
 | Race, reached through Home teaser or direct URL | `/drift` | Browser racing/drifting scene, circuits, AI rivals, HUD, sound and input controls | 200; live game behavior not inspected |
@@ -79,7 +78,7 @@ Dependency versions above identify declared major versions, not a lockfile audit
 | Blog detail | `/blog/:slug` | Article body and optional expandable guide | All five listed in live sitemap; individual responses not checked |
 | Unknown route | `*` / generated `404.html` | Not-found UI and recovery links | Random nonexistent path returned 404 |
 
-The main menu lists six page links and Download CV. Race is a separate route, not a main menu tab. Desktop navigation is fixed; below the 1024px breakpoint the lazy GSAP mobile menu is used. The race route hides the standard navigation, reading progress and footer. Analytics and the floating terminal remain globally mounted.
+The main menu lists five page links and Download CV. The former `/model` page redirects to Home; its code is on the `car-3d-models` branch. Race is a separate route, not a main menu tab. Desktop navigation is fixed; below the 1024px breakpoint the lazy GSAP mobile menu is used. The race route hides the standard navigation, reading progress and footer. Analytics and the floating terminal remain globally mounted.
 
 ```mermaid
 flowchart LR
@@ -87,15 +86,12 @@ flowchart LR
   Shell --> Projects[Projects /projects]
   Shell --> Blog[Blog /blog]
   Shell --> Creative[Creative /creative]
-  Shell --> Models[Models /model: local]
   Shell --> Contact[Contact /contact]
   Shell --> CV[Download CV: resume.pdf]
   Projects --> Details[16 project detail routes]
   Blog --> Articles[5 article routes]
   Home --> Race[Race /drift]
   Creative --> Bullet[Isolated Bullet 350 iframe]
-  Models --> Fortuner[Fortuner GLB]
-  Models --> XUV[XUV 7XO GLB]
 ```
 
 ### Home sections
@@ -149,10 +145,6 @@ Posts are authored as JavaScript data with markdown-like text. The browser rende
 - Top reels: six image/link cards with titles and stored view counts; Instagram opens externally.
 - Collaborations: Tirrent Global and Club Quickly link cards.
 - CTA: email collaboration link and creator Instagram profile.
-
-### Models controls
-
-The inspected local page has two selection buttons and one viewer mounted at a time: Toyota Fortuner and Mahindra XUV 7XO. Hashes identify the selected model. `FortunerModel.jsx` actually renders both using Three.js `GLTFLoader`, `OrbitControls`, environment lighting and responsive canvas sizing. Drag rotates; scroll/pinch zooms. Each selection has a GLB download and official manufacturer source link. Local assets are learning snapshots with approximate materials, not the complete manufacturer configurator. Models are owned by their source providers. Live `/model` was 404 during this inspection.
 
 ### Race controls
 
@@ -265,7 +257,7 @@ The implemented GEO layer consists of:
 
 Pages are React.lazy imports with Suspense skeletons and an error boundary. Vite separates vendor-core, vendor-animation, vendor-gsap and vendor-3d using package-boundary matching and priorities, preventing Three.js from becoming part of the React core chunk. Framer Motion/Lenis are eager shared dependencies; GSAP is loaded for the mobile menu. Heavy features can still consume substantial bandwidth/GPU on their own routes.
 
-The Home driving teaser loads near the viewport. Creator snapshot content has a visibility-triggered dynamic import, though the new shared seo.js also imports that same snapshot: complete download deferral needs bundle verification. The Bullet viewer uses an iframe to isolate renderer globals and supports offscreen pausing/reduced motion. The local model viewer uses a capped pixel ratio and disposes scene resources on replacement.
+The Home driving teaser loads near the viewport. Creator snapshot content has a visibility-triggered dynamic import, though the new shared seo.js also imports that same snapshot: complete download deferral needs bundle verification. The Bullet viewer uses an iframe to isolate renderer globals and supports offscreen pausing/reduced motion.
 
 Image pipelines use Sharp. `CaseImage` selects AVIF/WebP with PNG fallback, responsive sizes and intrinsic dimensions; high-priority hero images use fetchPriority. `GalleryImage` uses a generated dimension/srcset manifest, lazy loading and async decoding for ordinary images. Intrinsic sizes reduce layout movement. OG generation and designed case-image optimization are separate maintenance commands, not all automatically regenerated by the build script.
 

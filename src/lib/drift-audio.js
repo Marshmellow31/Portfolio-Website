@@ -66,7 +66,7 @@ const LEVEL = 0.62;
 export function createRaceAudio({ contextFactory } = {}) {
   let ctx, master, engineGain, engineDrive, engineTone, shiftGain;
   let engineLoading = null, latestState = null;
-  let tyre, squealLow, squealHigh, wind, gravel, kerb, intake, noiseBuffer;
+  let tyre, squealLow, squealHigh, wind, rain, gravel, kerb, intake, noiseBuffer;
   let engineVoices = [], rivals = [];
   let muted = false, paused = false, volume = 1;
   let pitchControl = createEnginePitchController();
@@ -135,6 +135,7 @@ export function createRaceAudio({ contextFactory } = {}) {
     squealLow = noiseVoice('bandpass', 1080, 16);
     squealHigh = noiseVoice('bandpass', 1610, 18);
     wind = noiseVoice('lowpass', 400, 0.5);
+    rain = noiseVoice('highpass', 2600, 0.4);
     gravel = noiseVoice('bandpass', 350, 0.7);
 
     /* Kerbs: low noise chopped at the rate the wheels cross the blocks. */
@@ -309,6 +310,8 @@ export function createRaceAudio({ contextFactory } = {}) {
       /* A tow is quieter: the car ahead is taking the wind. */
       smooth(wind.gain.gain, Math.min(0.13, (speed / 92) ** 2 * 0.13) * (state.tow ? 0.45 : 1), 0.15);
       smooth(wind.filter.frequency, 250 + speed * 11, 0.15);
+      /* Rain on the visor, and water thrown up by the tyres. */
+      smooth(rain.gain.gain, (state.rain || 0) * (0.018 + Math.min(1, speed / 80) * 0.05), 0.3);
       smooth(gravel.gain.gain, state.onRoad ? 0 : Math.min(0.17, speed / 92 * 0.26), 0.08);
       const bump = state.kerb ? Math.min(0.3, 0.1 + speed / 92 * 0.24) : 0;
       smooth(kerb.gain.gain, bump * 0.5, 0.03);

@@ -102,14 +102,17 @@ export function buildTrack() {
   lineCurv = blur(lineCurv, 3, 2);
 
   /* What the car can do there: tyres plus downforce, then braking and power. */
-  const { mass, power, drag, lift, mu, air, g } = CAR, speed = new Float64Array(N);
+  const { mass, power, drag, lift, air, g } = CAR, speed = new Float64Array(N); let lap = 0;
+  const profile = (mu) => {
   for (let i = 0; i < N; i++) { const k = Math.abs(lineCurv[i]) - (mu * air * lift) / mass; speed[i] = k > 1e-4 ? Math.min(94, Math.sqrt((mu * g) / k)) : 94; }
   const grip = (v, i) => { const a = mu * (g + (air * lift * v * v) / mass), c = v * v * Math.abs(lineCurv[i]); return Math.sqrt(Math.max(0, a * a - c * c)); };
   for (let pass = 0; pass < 2; pass++) {
     for (let i = N - 1; i >= 0; i--) { const v = speed[at(i + 1)], a = grip(v, i) * 0.92 + (air * drag * v * v) / mass; speed[i] = Math.min(speed[i], Math.sqrt(v * v + 2 * a * step)); }
     for (let i = 0; i < N; i++) { const v = Math.max(8, speed[at(i - 1)]), a = Math.min(grip(v, i) * 0.6, power / (mass * v)) - (air * drag * v * v) / mass; speed[i] = Math.min(speed[i], Math.sqrt(v * v + 2 * a * step)); }
   }
-  let lap = 0; for (let i = 0; i < N; i++) lap += step / speed[i];
+  lap = 0; for (let i = 0; i < N; i++) lap += step / speed[i];
+  };
+  profile(CAR.mu);
 
   const startS = 640;                                  // start line, along the main straight
   const T = { N, step, len, x, y, z, tx, tz, nx, nz, ang, curv, half, bank, left: edge[0], right: edge[1], line, lineCurv, speed, lap, startS, at };
@@ -136,6 +139,8 @@ export function buildTrack() {
     out.i = best; const p = T.sample(out.s); out.lat = (px - p.x) * p.nx + (pz - p.z) * p.nz; out.p = p;
     return out;
   };
-  T.wrap = wrap;
+  T.wrap = wrap; T.grip = 1;
+  /* Rain: less grip, so new braking points and corner speeds for everyone. */
+  T.setGrip = (k) => { if (Math.abs(k - T.grip) < 0.004) return; T.grip = k; profile(CAR.mu * k); T.lap = lap; };
   return T;
 }

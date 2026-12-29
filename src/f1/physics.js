@@ -22,7 +22,7 @@ export function stepPlayer(c, input, dt, T, L) {
   const off = Math.abs(L.lat) - p.half, fx = Math.sin(c.heading), fz = Math.cos(c.heading), lx = fz, lz = -fx;
   c.kerb = off > -1.0 && off < 1.35 && Math.abs(p.curv) > 0.003;
   c.surface = off < 1.35 ? 'road' : T.isGravel?.(L.i, L.lat) ? 'gravel' : 'grass'; c.onRoad = c.surface === 'road';
-  const mu = CAR.mu * (c.onRoad ? (c.kerb ? 0.96 : 1) : c.surface === 'gravel' ? 0.5 : 0.52);
+  const wet = clamp((1 - T.grip) / 0.2, 0, 1), mu = CAR.mu * T.grip * (c.onRoad ? (c.kerb ? 0.96 - wet * 0.1 : 1) : c.surface === 'gravel' ? 0.5 : 0.52 - wet * 0.14);
 
   let u = c.vx * fx + c.vz * fz, v = c.vx * lx + c.vz * lz; const speed = Math.hypot(u, v), v2 = u * u;
   const { mass, g, air } = CAR;

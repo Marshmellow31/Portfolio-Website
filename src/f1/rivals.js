@@ -67,8 +67,8 @@ export function stepRival(a, T, dt, cars, time, racing) {
 
   a.drs = racing && gap < a.v * 1.0 + 4 && T.drs.some((d) => { const q = s % T.len; return q > d.from && q < d.to - 120; });
   const drag = CAR.drag * (a.drs ? 0.8 : 1) * (1 - a.tow * 0.2), va = Math.max(9, a.v);
-  const pull = Math.min(12.6 + 0.0022 * a.v * a.v, (CAR.power * 0.985) / (CAR.mass * va)) - (CAR.air * drag * a.v * a.v) / CAR.mass - CAR.g * p.grade;
-  const slow = 17 + 0.0042 * a.v * a.v;
+  const pull = Math.min((12.6 + 0.0022 * a.v * a.v) * T.grip, (CAR.power * 0.985) / (CAR.mass * va)) - (CAR.air * drag * a.v * a.v) / CAR.mass - CAR.g * p.grade;
+  const slow = (17 + 0.0042 * a.v * a.v) * T.grip;
   if (a.tow > 0.2 && target > 85) target += 4;
   const dv = target - a.v, acc = clamp(dv * 9, -slow, pull); a.brake = acc < -6;
   a.v = Math.max(0, a.v + acc * dt); a.dv += (acc - a.dv) * Math.min(1, dt * 8);

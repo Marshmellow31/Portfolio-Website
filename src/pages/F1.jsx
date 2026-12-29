@@ -6,9 +6,11 @@ import { f1Description } from '../data/seo';
 import useFullscreen from '../utils/useFullscreen';
 import { detectQuality } from '../lib/quality';
 import { createRaceAudio } from '../lib/drift-audio';
-import { createPadReader } from '../lib/gamepad';
+import { createPadReader, PAD_LABELS } from '../lib/gamepad';
+import { moveFocus, pressFocus } from '../lib/pad-focus';
 import { StartLights, Key } from '../components/race/RaceHud';
 import { createGame, CAMERA_NAMES, fmt } from '../f1/game';
+import { WEATHER_OPTIONS } from '../f1/weather';
 
 const ACCENT = '#ff6a13';
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -29,7 +31,7 @@ function Choice({ options, value, onChange, label }) {
       <div className="flex rounded-full bg-white/8 p-1">
         {options.map(([id, text]) => (
           <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}
-            className={`h-9 flex-1 cursor-pointer rounded-full border-none px-3 text-[14px] font-medium transition-colors ${value === id ? 'bg-white text-black' : 'bg-transparent text-white/75 hover:text-white'}`}>{text}</button>
+            className={`h-9 flex-1 cursor-pointer rounded-full border-none px-2 text-[14px] font-medium transition-colors ${value === id ? 'bg-white text-black' : 'bg-transparent text-white/75 hover:text-white'}`}>{text}</button>
         ))}
       </div>
     </fieldset>
@@ -41,9 +43,20 @@ function Toggle({ checked, onChange, children }) {
 }
 
 function Controls({ pad }) {
-  const rows = pad ? [['RT', 'Throttle'], ['LT', 'Brake'], ['X', 'Boost'], ['▲', 'DRS'], ['Y', 'Camera'], ['LB', 'Look back']]
+  const n = PAD_LABELS[pad];
+  const rows = n ? [[n.gas, 'Throttle'], [n.stop, 'Brake'], ['Stick', 'Steer'], ['▲', 'DRS'], [n.extra, 'Battery boost'], [n.camera, 'Camera'], [n.look, 'Look back'], [n.recover, 'Back on track'], [n.pause, 'Pause']]
     : [['W', 'Throttle'], ['S', 'Brake, reverse'], ['A D', 'Steer'], ['E', 'DRS'], ['Shift', 'Battery boost'], ['C', 'Camera'], ['Q', 'Look back'], ['R', 'Back on track'], ['L', 'Racing line'], ['Esc', 'Pause']];
   return <dl className="m-0 grid grid-cols-2 gap-x-5 gap-y-2 text-[13px]">{rows.map(([k, t]) => <div key={t} className="flex items-center gap-2.5"><dt className="flex min-w-[50px] gap-1">{k.split(' ').map((x) => <Key key={x}>{x}</Key>)}</dt><dd className="m-0 text-white/75">{t}</dd></div>)}</dl>;
+}
+
+/* Shown only while a controller is plugged in. */
+function PadOptions({ opt, change }) {
+  return (
+    <div className="grid gap-2">
+      <label className="flex items-center gap-4 text-[14px] text-white/85">Steering sensitivity<input type="range" min="0" max="1" step=".05" value={opt.sens} onChange={(e) => change({ sens: Number(e.target.value) })} className="h-8 min-w-0 flex-1 cursor-pointer" style={{ accentColor: ACCENT }} /></label>
+      <Toggle checked={opt.rumble} onChange={(rumble) => change({ rumble })}>Vibration</Toggle>
+    </div>
+  );
 }
 
 function Map({ T, hud }) {
@@ -69,20 +82,20 @@ const gap = (g) => (Math.abs(g) > 65 ? 'lap' : `${g > 0 ? '+' : '−'}${Math.abs
 export default function F1() {
   useSEO({ title: 'F1 Grand Prix', description: f1Description, path: '/f1' });
   const root = useRef(null), host = useRef(null), game = useRef(null), audio = useRef(null);
-  const [ready, setReady] = useState(false), [failed, setFailed] = useState(false), [hud, setHud] = useState(null), [padOn, setPadOn] = useState(false);
+  const [ready, setReady] = useState(false), [failed, setFailed] = useState(false), [hud, setHud] = useState(null), [padOn, setPadOn] = useState('');
   const [touch] = useState(() => matchMedia('(pointer: coarse)').matches);
-  const [opt, setOpt] = useState(() => ({ mode: 'race', level: 'pro', laps: 3, line: true, assist: touch, volume: 0.8, sound: true, ...load('hp-f1-options', {}) }));
+  const [opt, setOpt] = useState(() => ({ mode: 'race', level: 'pro', laps: 3, weather: 'sunny', line: true, assist: touch, gfx: 'best', sens: 0.5, rumble: true, volume: 0.8, sound: true, ...load('hp-f1-options', {}) }));
   const optRef = useRef(opt); optRef.current = opt;
-  const [note, setNote] = useState(null), [camNote, setCamNote] = useState('');
+  const [note, setNote] = useState(null), [camNote, setCamNote] = useState(''), [padNote, setPadNote] = useState('');
   const { isFullscreen, supported, toggle, enter, lockLandscape } = useFullscreen(root);
-  const change = useCallback((o) => setOpt((v) => { const n = { ...v, ...o }; save('hp-f1-options', n); const g = game.current; if (g) { g.st.line = n.line; g.st.assist = n.assist; } audio.current?.setVolume(n.volume); audio.current?.setMuted(!n.sound); return n; }), []);
+  const change = useCallback((o) => setOpt((v) => { const n = { ...v, ...o }; save('hp-f1-options', n); const g = game.current; if (g) { g.st.line = n.line; g.st.assist = n.assist; if (o.gfx) g.detail(n.gfx); g.preview(n); } audio.current?.setVolume(n.volume); audio.current?.setMuted(!n.sound); return n; }), []);
 
   useEffect(() => {
     let g, id, sid; const slots = [null, null];
     // let the loading text paint before the heavy build
     const boot = setTimeout(() => {
       try { const q = detectQuality(); g = createGame(host.current, { quality: q.software ? 'low' : matchMedia('(pointer: coarse)').matches ? 'medium' : 'high', touch: matchMedia('(pointer: coarse)').matches }); } catch (e) { console.error(e); setFailed(true); return; }
-      game.current = g; g.st.line = optRef.current.line; g.st.assist = optRef.current.assist; if (import.meta.env.DEV) window.__f1 = g; setHud(g.snapshot()); setReady(true);
+      game.current = g; g.st.line = optRef.current.line; g.st.assist = optRef.current.assist; if (optRef.current.gfx === 'fast') g.detail('fast'); if (import.meta.env.DEV) window.__f1 = g; g.preview(optRef.current); setHud(g.snapshot()); setReady(true);
       let seen = 0; id = setInterval(() => { const s = g.snapshot(); setHud(s); if (s.note.id > seen) { seen = s.note.id; setNote(s.note); } }, 66);
       let hit = 0; sid = setInterval(() => { const a = audio.current; if (!a || document.hidden || g.st.paused) return; a.update(g.sound(slots)); if (g.st.impact.id > hit) { hit = g.st.impact.id; a.impact(g.st.impact.strength); } }, 33);
     }, 60);
@@ -91,11 +104,13 @@ export default function F1() {
   useEffect(() => { if (!note) return undefined; const id = setTimeout(() => setNote(null), 2200); return () => clearTimeout(id); }, [note]);
   useEffect(() => { if (!camNote) return undefined; const id = setTimeout(() => setCamNote(''), 1100); return () => clearTimeout(id); }, [camNote]);
 
+  useEffect(() => { if (!padNote) return undefined; const id = setTimeout(() => setPadNote(''), 2600); return () => clearTimeout(id); }, [padNote]);
+
   const wake = useCallback(() => { if (!audio.current) { audio.current = createRaceAudio(); audio.current.setVolume(optRef.current.volume); audio.current.setMuted(!optRef.current.sound); } audio.current.start(); audio.current.setPaused(false); }, []);
   const pause = useCallback((v) => { const g = game.current; if (!g || g.st.phase === 'menu' || (v && g.st.phase === 'finish')) return; g.pause(v); audio.current?.setPaused(v); setHud(g.snapshot()); }, []);
-  const go = useCallback(() => { const g = game.current; if (!g) return; const { mode, level, laps, line, assist } = optRef.current; wake(); g.start({ mode, level, laps, line, assist }); setHud(g.snapshot()); if (touch && supported) enter().then(lockLandscape); }, [wake, touch, supported, enter, lockLandscape]);
+  const go = useCallback(() => { const g = game.current; if (!g) return; const { mode, level, laps, line, assist, weather } = optRef.current; wake(); g.start({ mode, level, laps, line, assist, weather }); setHud(g.snapshot()); if (touch && supported) enter().then(lockLandscape); }, [wake, touch, supported, enter, lockLandscape]);
   const nextCam = useCallback(() => { const g = game.current; if (g && g.st.phase !== 'menu') setCamNote(CAMERA_NAMES[g.camera()]); }, []);
-  const toMenu = useCallback(() => { const g = game.current; if (!g) return; g.menu(); audio.current?.setPaused(true); setHud(g.snapshot()); }, []);
+  const toMenu = useCallback(() => { const g = game.current; if (!g) return; g.menu(); g.preview(optRef.current); audio.current?.setPaused(true); setHud(g.snapshot()); }, []);
 
   useEffect(() => {
     const map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ShiftLeft: 'ers', ShiftRight: 'ers', KeyQ: 'look' };
@@ -111,23 +126,34 @@ export default function F1() {
     const upKey = (e) => { if (map[e.code] && game.current) game.current.keys[map[e.code]] = 0; };
     const blur = () => { const g = game.current; if (g) for (const k in g.keys) g.keys[k] = 0; };
     const hide = () => { if (document.hidden) { pause(true); audio.current?.setPaused(true); } else if (game.current && !game.current.st.paused && game.current.st.phase !== 'menu') audio.current?.setPaused(false); };
-    const reader = createPadReader(); let raf;
+    const reader = createPadReader(); let raf, was = '', buzzAt = 0;
+    const panelNow = () => { const all = root.current?.querySelectorAll('[data-panel]'); return all?.length ? all[all.length - 1] : null; };
     const poll = () => {
-      raf = requestAnimationFrame(poll); const g = game.current; if (!g) return;
-      const p = reader.read((a) => { if (a === 'camera') nextCam(); if (a === 'pause') pause(!g.st.paused); if (a === 'drs') g.drs(); if (a === 'confirm') { if (g.st.paused) pause(false); else if (g.st.phase === 'menu' || g.st.phase === 'finish') go(); } });
-      Object.assign(g.pad, { active: p.active, steer: -p.axis, gas: p.gas, stop: p.stop, ers: p.handbrake, look: p.lookBack }); setPadOn((v) => (v === p.active ? v : p.active));
-      if (p.active && g.st.shake > 0.1 && !g.st.paused && g.st.phase === 'racing') reader.rumble(g.st.shake * 0.7, 0.35, 90);
+      raf = requestAnimationFrame(poll); const g = game.current; if (!g || document.hidden) return;
+      const box = panelNow(), mark = () => { root.current.dataset.nav = ''; };
+      const p = reader.read((a) => {
+        if (a === 'pause') { if (g.st.phase === 'menu') go(); else pause(!g.st.paused); return; }
+        if (box) { if (a === 'confirm') { mark(); if (!pressFocus(box)) box.querySelector('[data-first]')?.click(); } if (a === 'back') { if (g.st.paused) pause(false); else if (g.st.phase === 'finish') toMenu(); } return; }
+        if (a === 'camera') nextCam(); if (a === 'drs') g.drs(); if (a === 'recover') g.recover();
+      }, box ? (dir) => { mark(); moveFocus(box, dir); } : null);
+      const o = optRef.current, curve = Math.sign(p.raw) * Math.abs(p.raw) ** (2.3 - o.sens * 1.4), idle = !!box;
+      Object.assign(g.pad, { active: p.active, steer: idle ? 0 : -curve, gas: idle ? 0 : p.gas, stop: idle ? 0 : p.stop, ers: !idle && p.handbrake, look: !idle && p.lookBack });
+      const kind = p.active ? p.kind : '';
+      if (kind !== was) { setPadOn(kind); if (kind && !was) setPadNote('Controller connected'); if (!kind && was) { setPadNote('Controller disconnected'); pause(true); } was = kind; }
+      const now = performance.now(); if (p.active && o.rumble && now > buzzAt) { const [heavy, light] = g.feel(); if (heavy > 0.02 || light > 0.02) { reader.rumble(heavy, light, 120); buzzAt = now + 90; } }
     };
+    const mouse = () => { if (root.current) delete root.current.dataset.nav; };
+    window.addEventListener('pointermove', mouse);
     poll(); window.addEventListener('keydown', down); window.addEventListener('keyup', upKey); window.addEventListener('blur', blur); document.addEventListener('visibilitychange', hide);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', down); window.removeEventListener('keyup', upKey); window.removeEventListener('blur', blur); document.removeEventListener('visibilitychange', hide); };
-  }, [pause, nextCam, change, go]);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', mouse); window.removeEventListener('keydown', down); window.removeEventListener('keyup', upKey); window.removeEventListener('blur', blur); document.removeEventListener('visibilitychange', hide); };
+  }, [pause, nextCam, change, go, toMenu]);
 
   const hold = (key) => { const set = (v) => (e) => { e.preventDefault(); if (game.current) game.current.keys[key] = v; }; return { onPointerDown: set(1), onPointerUp: set(0), onPointerCancel: set(0), onPointerLeave: set(0) }; };
   const pedal = 'pointer-events-auto select-none touch-none flex h-[74px] w-[74px] items-center justify-center rounded-full border border-white/25 bg-black/45 text-[26px] text-white backdrop-blur-md active:bg-white/30';
   const driving = hud && (hud.phase === 'racing' || hud.phase === 'grid'), menu = hud?.phase === 'menu', lit = hud ? Math.round(hud.revs * 14) : 0, mine = hud?.results?.find((r) => r.player);
 
   return (
-    <div ref={root} className="fixed inset-0 select-none overflow-hidden bg-[#8fa3b3] font-sans text-white" style={{ WebkitTouchCallout: 'none' }} onContextMenu={(e) => e.preventDefault()}>
+    <div ref={root} className="fixed inset-0 select-none overflow-hidden bg-[#8fa3b3] font-sans text-white [&[data-nav]_:focus]:outline-3 [&[data-nav]_:focus]:outline-offset-2 [&[data-nav]_:focus]:outline-white" style={{ WebkitTouchCallout: 'none' }} onContextMenu={(e) => e.preventDefault()}>
       <div ref={host} className="absolute inset-0" />
       {!ready && <div className="absolute inset-0 flex items-center justify-center bg-[#0b0c0e] text-[17px] text-white/80" role="status">{failed ? <span>This browser can’t run 3D graphics. <Link to="/" className="text-white">Back to the site</Link></span> : 'Building the circuit…'}</div>}
 
@@ -175,7 +201,7 @@ export default function F1() {
                   <div className="w-[88px] text-right"><div className="text-[38px] font-bold leading-none" style={num}>{hud.speed}</div><div className="mt-1 text-[12px] text-white/65">km/h</div></div>
                   <div className="w-[44px] text-center text-[62px] font-bold leading-[.85]" style={{ ...num, color: ACCENT }}>{hud.gear}</div>
                   <div className="w-[104px]">
-                    <div className="flex h-7 items-center justify-center rounded-lg text-[14px] font-bold" style={hud.drs ? { background: '#22d36b', color: '#04240f' } : hud.drsReady ? { background: '#ffd21f', color: '#201a00' } : { background: 'rgba(255,255,255,.1)', color: 'rgba(255,255,255,.5)' }}>{hud.drs ? 'DRS open' : hud.drsReady ? 'DRS: press E' : 'DRS'}</div>
+                    <div className="flex h-7 items-center justify-center rounded-lg text-[14px] font-bold" style={hud.drs ? { background: '#22d36b', color: '#04240f' } : hud.drsReady ? { background: '#ffd21f', color: '#201a00' } : { background: 'rgba(255,255,255,.1)', color: 'rgba(255,255,255,.5)' }}>{hud.drs ? 'DRS open' : hud.drsReady ? (padOn ? 'DRS: press ▲' : 'DRS: press E') : 'DRS'}</div>
                     <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/12" role="img" aria-label={`Battery ${Math.round(hud.battery * 100)}%`}><div className="h-full rounded-full" style={{ width: `${hud.battery * 100}%`, background: hud.ers ? '#ffd21f' : '#22b8ff' }} /></div>
                     <div className="mt-1 flex gap-1" aria-hidden="true"><span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/12"><i className="block h-full bg-[#ff3b30]" style={{ width: `${hud.brake * 100}%` }} /></span><span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/12"><i className="block h-full bg-[#38d67a]" style={{ width: `${hud.throttle * 100}%` }} /></span></div>
                   </div>
@@ -188,19 +214,24 @@ export default function F1() {
         {(hud.phase === 'grid' || (hud.phase === 'racing' && hud.mode === 'race' && hud.time < 1)) && <StartLights lit={hud.lights} out={hud.phase === 'racing'} />}
         {driving && (hud.wrong || note || camNote) && <div className="pointer-events-none absolute inset-x-0 top-[24%] z-20 flex justify-center px-4" role="status"><div className="text-center text-[clamp(24px,4vw,44px)] font-bold leading-tight tracking-[-.03em] drop-shadow-[0_2px_14px_rgba(0,0,0,.65)]" style={{ color: hud.wrong ? TONE.bad : note ? TONE[note.tone] || '#fff' : '#fff' }}>{hud.wrong ? 'Wrong way' : note ? note.text : `${camNote} camera`}</div></div>}
 
-        {driving && hud.stuck && <div className="pointer-events-none absolute inset-x-0 top-[42%] z-20 flex justify-center"><button onClick={() => game.current?.recover()} className={primary} style={{ background: ACCENT }}>Back on track{touch ? '' : ' (R)'}</button></div>}
+        {driving && hud.stuck && <div className="pointer-events-none absolute inset-x-0 top-[42%] z-20 flex justify-center"><button onClick={() => game.current?.recover()} className={primary} style={{ background: ACCENT }}>Back on track{touch ? '' : padOn ? ` (${PAD_LABELS[padOn].recover})` : ' (R)'}</button></div>}
+
+        {padNote && <div className="pointer-events-none absolute inset-x-0 top-5 z-40 flex justify-center" role="status"><span className="rounded-full bg-black/75 px-5 py-2.5 text-[14px] font-medium text-white backdrop-blur-md">{padNote}</span></div>}
 
         {menu && (
           <div className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center p-4 md:items-center md:justify-start md:pl-[clamp(26px,5vw,80px)]">
-            <div className={`${card} max-h-[calc(100dvh-84px)] w-full max-w-[430px] overflow-y-auto p-6 md:max-h-[calc(100dvh-32px)] md:p-7`}>
+            <div data-panel className={`${card} max-h-[calc(100dvh-84px)] w-full max-w-[430px] overflow-y-auto p-6 md:max-h-[calc(100dvh-32px)] md:p-7`}>
               <h1 className="m-0 text-[clamp(34px,4.4vw,52px)] font-bold leading-[.95] tracking-[-.045em] text-white">Grand Prix</h1>
-              <p className="m-0 mt-3 text-[15px] leading-relaxed text-white/75">{(game.current.T.len / 1000).toFixed(1)} km, {opt.mode === 'race' ? 'twelve cars, and you start eighth.' : 'one car, and only the clock to beat.'}{hud.record ? ` Your record is ${fmt(hud.record)}.` : ''}</p>
+              <p className="m-0 mt-3 text-[15px] leading-relaxed text-white/75">{opt.mode === 'race' ? `${opt.laps} laps of ${(game.current.T.len / 1000).toFixed(1)} km, twelve cars, and you start eighth.` : `${(game.current.T.len / 1000).toFixed(1)} km, one car, and only the clock to beat.`}{hud.record ? ` Your record is ${fmt(hud.record)}.` : ''}</p>
               <div className="mt-5 grid gap-3.5">
                 <Choice label="Mode" value={opt.mode} onChange={(mode) => change({ mode })} options={[['race', 'Race'], ['trial', 'Time trial']]} />
                 {opt.mode === 'race' && <><Choice label={`Rivals: ${LEVELS.find((l) => l[0] === opt.level)[2]}`} value={opt.level} onChange={(level) => change({ level, ...(level === 'rookie' ? { assist: true, line: true } : {}) })} options={LEVELS} /><Choice label="Laps" value={opt.laps} onChange={(laps) => change({ laps })} options={[[2, '2'], [3, '3'], [5, '5'], [10, '10']]} /></>}
+                <Choice label={opt.weather === 'mixed' ? 'Weather: a dry start, then a shower' : 'Weather'} value={opt.weather} onChange={(weather) => change({ weather })} options={WEATHER_OPTIONS} />
+                {!touch && <Choice label="Graphics" value={opt.gfx} onChange={(gfx) => change({ gfx })} options={[['best', 'Best'], ['fast', 'Faster']]} />}
                 <div className="flex flex-wrap gap-x-6 gap-y-2"><Toggle checked={opt.line} onChange={(line) => change({ line })}>Racing line</Toggle><Toggle checked={opt.assist} onChange={(assist) => change({ assist })}>Braking help</Toggle></div>
+                {padOn && <PadOptions opt={opt} change={change} />}
               </div>
-              <button onClick={go} className={`${primary} mt-6 w-full`} style={{ background: ACCENT }}>{opt.mode === 'race' ? 'Start race' : 'Start time trial'}</button>
+              <button data-first onClick={go} className={`${primary} mt-6 w-full`} style={{ background: ACCENT }}>{opt.mode === 'race' ? 'Start race' : 'Start time trial'}</button>
               <div className="mt-5 border-t border-white/10 pt-4">{touch ? <p className="m-0 text-[14px] text-white/75">Steer with the arrows. The throttle and DRS are automatic. Turn your phone sideways for the best view.</p> : <Controls pad={padOn} />}</div>
               <Link to="/drift" className="mr-5 mt-5 inline-block text-[12px] text-white/55 hover:text-white">Older race and drift game</Link>
               <a href="/audio/race/CREDITS.txt" target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-[12px] text-white/55 hover:text-white">Engine recording credits</a>
@@ -210,12 +241,13 @@ export default function F1() {
 
         {hud.paused && (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/55 p-4" role="dialog" aria-modal="true" aria-label="Paused">
-            <div className={`${card} max-h-full w-full max-w-[440px] overflow-y-auto p-6 md:p-8`}>
+            <div data-panel className={`${card} max-h-full w-full max-w-[440px] overflow-y-auto p-6 md:p-8`}>
               <h2 className="m-0 text-[36px] font-bold leading-none tracking-[-.04em] text-white">Paused</h2>
               <label className="mt-6 flex items-center gap-4 text-[14px] text-white/85">Volume<input type="range" min="0" max="1" step=".05" value={opt.volume} onChange={(e) => change({ volume: Number(e.target.value) })} className="h-8 flex-1 cursor-pointer" style={{ accentColor: ACCENT }} /></label>
               <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2"><Toggle checked={opt.line} onChange={(line) => change({ line })}>Racing line</Toggle><Toggle checked={opt.assist} onChange={(assist) => change({ assist })}>Braking help</Toggle></div>
+              {padOn && <div className="mt-3"><PadOptions opt={opt} change={change} /></div>}
               {!touch && <div className="mt-5 border-t border-white/10 pt-5"><Controls pad={padOn} /></div>}
-              <button autoFocus onClick={() => pause(false)} className={`${primary} mt-6 w-full`} style={{ background: ACCENT }}>Resume</button>
+              <button autoFocus data-first onClick={() => pause(false)} className={`${primary} mt-6 w-full`} style={{ background: ACCENT }}>Resume</button>
               <div className="mt-3 grid grid-cols-2 gap-3"><button onClick={go} className={chip}>Restart</button><button onClick={toMenu} className={chip}>Main menu</button></div>
             </div>
           </div>
@@ -223,11 +255,11 @@ export default function F1() {
 
         {hud.phase === 'finish' && hud.results && (
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4 md:justify-start md:pl-[clamp(26px,5vw,80px)]">
-            <div className={`${card} max-h-full w-full max-w-[390px] overflow-y-auto p-6 md:p-7`}>
+            <div data-panel className={`${card} max-h-full w-full max-w-[390px] overflow-y-auto p-6 md:p-7`}>
               <h2 className="m-0 text-[clamp(40px,5vw,62px)] font-bold leading-none tracking-[-.05em]" style={{ color: ACCENT }}>{mine.pos === 1 ? 'You won' : `You finished P${mine.pos}`}</h2>
               <p className="m-0 mt-3 text-[14px] leading-relaxed tabular-nums text-white/75">Best lap {fmt(hud.best)}. Top speed {Math.round(hud.topSpeed * 3.6)} km/h.</p>
               <ol className="m-0 mt-4 list-none p-0 text-[14px]">{hud.results.map((r) => <li key={r.id} className={`flex h-7 items-center gap-3 rounded-md px-2 ${r.player ? 'bg-white font-semibold text-black' : ''}`}><span className="w-5 text-right tabular-nums opacity-70">{r.pos}</span><span className="h-3.5 w-1 rounded-sm" style={{ background: r.color }} /><span className="flex-1">{r.name}</span><span className="tabular-nums opacity-75">{r.pos === 1 ? fmt(r.time) : `+${r.gap.toFixed(1)}`}</span></li>)}</ol>
-              <div className="mt-5 flex gap-2"><button onClick={go} className={`${primary} flex-1`} style={{ background: ACCENT }}>Race again</button><button onClick={toMenu} className={`${chip} !h-12`}>Menu</button></div>
+              <div className="mt-5 flex gap-2"><button data-first onClick={go} className={`${primary} flex-1`} style={{ background: ACCENT }}>Race again</button><button onClick={toMenu} className={`${chip} !h-12`}>Menu</button></div>
             </div>
           </div>
         )}

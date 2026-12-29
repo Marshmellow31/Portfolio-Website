@@ -11,21 +11,41 @@ const FONT = 'Geist, Arial, sans-serif';
 function speckle(g, w, h, n, lo, hi, tint = [1, 1, 1], max = 2) {
   for (let i = 0; i < n; i++) { const v = lo + rnd() * (hi - lo); g.fillStyle = `rgb(${v * tint[0]},${v * tint[1]},${v * tint[2]})`; const s = 0.6 + rnd() * max; g.fillRect(rnd() * w, rnd() * h, s, s); }
 }
-export function asphalt() {
-  const [c, g] = canvas(512, 512); g.fillStyle = '#8a8a8c'; g.fillRect(0, 0, 512, 512);
-  speckle(g, 512, 512, 42000, 92, 186, [1, 1, 1.01], 1.8);
-  for (let i = 0; i < 24; i++) { g.fillStyle = `rgba(${rnd() > 0.5 ? '255,255,255' : '0,0,0'},.035)`; g.beginPath(); g.arc(rnd() * 512, rnd() * 512, 30 + rnd() * 60, 0, 7); g.fill(); }
-  return tex(c, { aniso: 16 });
+/* ── Height fields: colour, normal and roughness all come from the same relief ── */
+const data = (size, fn) => { const [c, g] = canvas(size, size), im = g.createImageData(size, size), d = im.data; for (let i = 0; i < size * size; i++) { const v = fn(i, i % size, (i / size) | 0); d[i * 4] = v[0]; d[i * 4 + 1] = v[1]; d[i * 4 + 2] = v[2]; d[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); return c; };
+export function normalMap(h, w, hgt, k) {
+  const [c, g] = canvas(w, hgt), im = g.createImageData(w, hgt), d = im.data;
+  for (let y = 0; y < hgt; y++) for (let x = 0; x < w; x++) { const i = y * w + x, dx = (h[y * w + ((x + 1) % w)] - h[y * w + ((x + w - 1) % w)]) * k, dy = (h[((y + 1) % hgt) * w + x] - h[((y + hgt - 1) % hgt) * w + x]) * k, l = 1 / Math.sqrt(dx * dx + dy * dy + 1); d[i * 4] = (-dx * l * 0.5 + 0.5) * 255; d[i * 4 + 1] = (dy * l * 0.5 + 0.5) * 255; d[i * 4 + 2] = (l * 0.5 + 0.5) * 255; d[i * 4 + 3] = 255; }
+  g.putImageData(im, 0, 0); return tex(c, { srgb: false, aniso: 16 });
 }
-export function grass() {
-  const [c, g] = canvas(512, 512); g.fillStyle = '#8f9a72'; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 26000; i++) { const v = 0.6 + rnd() * 0.75; g.strokeStyle = `rgba(${140 * v},${158 * v},${104 * v},.75)`; const x = rnd() * 512, y = rnd() * 512, a = rnd() * 6.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 5, y + Math.sin(a) * 5); g.stroke(); }
-  return tex(c, { aniso: 16 });
+export const heightOf = (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, h = new Float32Array(c.width * c.height); for (let i = 0; i < h.length; i++) h[i] = d[i * 4] / 255; return h; };
+/* Stones pressed into a binder; wraps at the edges. */
+function stones(n, count, r0, r1) {
+  const h = new Float32Array(n * n).fill(0.12), t = new Float32Array(n * n);
+  for (let k = 0; k < count; k++) { const cx = rnd() * n, cy = rnd() * n, r = r0 + rnd() ** 2 * (r1 - r0), top = 0.45 + rnd() * 0.55, tone = rnd(), e = 0.7 + rnd() * 0.6, R = Math.ceil(r * 1.3);
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) { const d = Math.sqrt((x * e) ** 2 + (y / e) ** 2) / r; if (d >= 1) continue; const i = ((Math.floor(cy + y) + n) % n) * n + ((Math.floor(cx + x) + n) % n), v = top * Math.min(1, (1 - d) * 2.6); if (v > h[i]) { h[i] = v; t[i] = tone; } } }
+  return { h, t };
 }
-export function gravel() {
-  const [c, g] = canvas(512, 512); g.fillStyle = '#b3a48a'; g.fillRect(0, 0, 512, 512);
-  speckle(g, 512, 512, 24000, 110, 235, [1, 0.93, 0.8], 4); return tex(c, { aniso: 16 });
+export function asphalt(n = 1024) {
+  const { h, t } = stones(n, n * 95, 1.2, 3.1);
+  return { map: tex(data(n, (i) => { const v = 110 + h[i] * 17 + (t[i] - 0.5) * 24; return [v * 1.01, v, v * 0.985]; }), { aniso: 16 }), normalMap: normalMap(h, n, n, 0.8), roughnessMap: tex(data(n, (i) => { const v = 250 - h[i] * 46 - t[i] * 26; return [0, v, 0]; }), { srgb: false, aniso: 8 }) };
 }
+export function gravel(n = 1024) {
+  const { h, t } = stones(n, n * 26, 2.5, 7.5);
+  return { map: tex(data(n, (i) => { const v = 104 + h[i] * 66 + (t[i] - 0.5) * 50; return [v * 1.12, v * 1.01, v * 0.84]; }), { aniso: 16 }), normalMap: normalMap(h, n, n, 2.6) };
+}
+export function grass(n = 1024) {
+  const [c, g] = canvas(n, n), [hc, hg] = canvas(n, n); g.fillStyle = '#5d6b3e'; g.fillRect(0, 0, n, n); hg.fillStyle = '#222'; hg.fillRect(0, 0, n, n); g.lineCap = hg.lineCap = 'round';
+  for (let i = 0; i < n * 46; i++) { const v = 0.55 + rnd() * 0.75, dry = rnd() < 0.13 ? 1 : 0, x = rnd() * n, y = rnd() * n, a = rnd() * 6.3, l = 7 + rnd() * 9, x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; g.strokeStyle = `rgb(${(118 + dry * 60) * v},${(142 + dry * 14) * v},${(74 + dry * 24) * v})`; g.lineWidth = hg.lineWidth = 1 + rnd() * 1.3; const q = Math.floor(70 + rnd() * 185); hg.strokeStyle = `rgb(${q},${q},${q})`; for (const k of [g, hg]) { k.beginPath(); k.moveTo(x, y); k.lineTo(x2, y2); k.stroke(); } }
+  return { map: tex(c, { aniso: 16 }), normalMap: normalMap(heightOf(hc), n, n, 1.5) };
+}
+export function tufts() {
+  const [c, g] = canvas(512, 256); g.lineCap = 'round';
+  for (let k = 0; k < 2; k++) for (let i = 0; i < 95; i++) { const x = k * 256 + 24 + rnd() * 208, h = 60 + rnd() * 175, b = (rnd() - 0.5) * 80, v = 0.6 + rnd() * 0.7, dry = rnd() < 0.2 ? 1 : 0; const q = g.createLinearGradient(0, 256, 0, 256 - h); const col = (m) => `rgb(${(96 + dry * 70) * v * m},${(122 + dry * 30) * v * m},${(56 + dry * 26) * v * m})`; q.addColorStop(0, col(0.5)); q.addColorStop(1, col(1.2)); g.strokeStyle = q; g.lineWidth = 2.5 + rnd() * 3; g.beginPath(); g.moveTo(x, 258); g.quadraticCurveTo(x, 256 - h * 0.6, x + b, 256 - h); g.stroke(); }
+  return tex(c, { repeat: false });
+}
+/* Fine leather/rubber/concrete relief for close surfaces. */
+export function grain(n = 256, k = 1.2) { const h = new Float32Array(n * n); for (let q = 0; q < 3; q++) { const o = new Float32Array(n * n).map(() => rnd()), r = q + 1; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0; for (let j = -r; j <= r; j++) s += o[((y + j + n) % n) * n + x] + o[y * n + ((x + j + n) % n)]; h[y * n + x] += s / (4 * r + 2); } } return normalMap(h, n, n, k); }
 export function kerb() {
   const [c, g] = canvas(64, 128); g.fillStyle = '#c3201b'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#eceae4'; g.fillRect(0, 64, 64, 64);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(20,20,20,${rnd() * 0.16})`; g.fillRect(rnd() * 64, rnd() * 128, 3, 7); }
@@ -51,15 +71,21 @@ export function tyres() {
   for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) { const x = i * 64, y = r * 32; const q = g.createLinearGradient(x, 0, x + 64, 0); q.addColorStop(0, '#070708'); q.addColorStop(0.5, r === 1 ? ((i & 1) ? '#d8261c' : '#f2f2ef') : '#3a3a3d'); q.addColorStop(1, '#070708'); g.fillStyle = q; g.fillRect(x + 1, y + 2, 62, 28); }
   return tex(c);
 }
-export function crowd() {
-  const [c, g] = canvas(1024, 512); g.fillStyle = '#4b5058'; g.fillRect(0, 0, 1024, 512);
-  const tops = ['#e8590c', '#e8590c', '#101114', '#f3f4f6', '#1c4ed8', '#c81e1e', '#ffc933', '#0f766e', '#64748b', '#f3f4f6'], skin = ['#e8b893', '#c98f66', '#9b6643', '#6d452c', '#f0c9a8'];
-  for (let r = 0; r < 8; r++) {
-    const y = r * 64; g.fillStyle = '#7a8089'; g.fillRect(0, y + 52, 1024, 12);
-    for (let x = 6; x < 1016; x += 21) { if (rnd() < 0.1) continue; const px = x + rnd() * 5, h = 24 + rnd() * 7; g.fillStyle = pick(tops); g.beginPath(); g.roundRect(px, y + 56 - h, 16, h, 5); g.fill(); g.fillStyle = pick(skin); g.beginPath(); g.arc(px + 8, y + 50 - h, 6, 0, 7); g.fill(); if (rnd() < 0.5) { g.fillStyle = pick(tops); g.beginPath(); g.arc(px + 8, y + 48 - h, 6.2, Math.PI, 0); g.fill(); } }
-  }
-  return tex(c);
+const TOPS = ['#d9540f', '#24272c', '#4d6a8f', '#e6e7e8', '#9a9fa5', '#c7bfae', '#2456b8', '#a81d1d', '#e0b42c', '#176a63', '#5b6673', '#e6e7e8', '#3c4654', '#7d2748'], SKIN = ['#dcae8b', '#bd865f', '#8f603d', '#63402a', '#e3bd9e'], HAIR = ['#1b1512', '#3a2618', '#6b4a2c', '#94713f', '#2b2b2e'];
+function person(g, x, y, s, standing) {
+  const top = pick(TOPS), skin = pick(SKIN), h = (standing ? 30 : 34) * s; g.save(); g.translate(x, y);
+  if (standing) { g.fillStyle = pick(['#20242c', '#33415a', '#54483a', '#2a2a2c']); g.fillRect(-6 * s, -34 * s, 5 * s, 34 * s); g.fillRect(1 * s, -34 * s, 5 * s, 34 * s); g.translate(0, -32 * s); }
+  const q = g.createLinearGradient(-10 * s, 0, 10 * s, 0); q.addColorStop(0, top); q.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = top; g.beginPath(); g.roundRect(-9 * s, -h, 18 * s, h + 2, 6 * s); g.fill(); g.fillStyle = q; g.globalAlpha = 0.5; g.fill(); g.globalAlpha = 1;
+  const up = rnd() < 0.16; g.strokeStyle = top; g.lineWidth = 5 * s; g.lineCap = 'round'; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 8 * s, -h + 5 * s); if (up) g.lineTo(d * 13 * s, -h - 17 * s); else { g.lineTo(d * 11 * s, -h + 17 * s); g.lineTo(d * 4 * s, -h + 22 * s); } g.stroke(); }
+  g.fillStyle = skin; g.fillRect(-2.6 * s, -h - 4 * s, 5.2 * s, 7 * s); g.beginPath(); g.ellipse(0, -h - 9 * s, 5.6 * s, 6.8 * s, 0, 0, 7); g.fill();
+  g.fillStyle = rnd() < 0.45 ? pick(TOPS) : pick(HAIR); g.beginPath(); g.ellipse(0, -h - 11.5 * s, 6.1 * s, 5.4 * s, 0, Math.PI, 0); g.fill(); if (rnd() < 0.3) { g.fillStyle = '#111'; g.fillRect(-5 * s, -h - 10.5 * s, 10 * s, 2.4 * s); } g.restore();
 }
+export function crowd() {
+  const [c, g] = canvas(2048, 512);
+  for (let r = 0; r < 4; r++) for (let x = 14; x < 2040; x += 27) if (rnd() > 0.07) person(g, x + (rnd() - 0.5) * 5, r * 128 + 128, 1.55 + rnd() * 0.2, false);
+  return tex(c, { aniso: 8 });
+}
+export function people() { const [c, g] = canvas(1024, 256); for (let i = 0; i < 12; i++) person(g, 43 + i * 85.3, 254, 2.5 + rnd() * 0.3, true); return tex(c, { repeat: false }); }
 export function garages() {
   const [c, g] = canvas(1024, 512); g.fillStyle = '#e4e6e8'; g.fillRect(0, 0, 1024, 512);
   // upper floor: hospitality glazing

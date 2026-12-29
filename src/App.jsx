@@ -31,6 +31,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Drift = lazy(() => import('./pages/Drift'));
+const F1 = lazy(() => import('./pages/F1'));
 
 // Nav items — route links to pages + in-page anchors (Home sections)
 const navLinks = [
@@ -67,7 +68,7 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const onHome = location.pathname === '/';
-  const isRace = location.pathname === '/drift';
+  const isRace = ['/drift', '/f1'].includes(location.pathname.replace(/\/$/, ''));
   // Matches Tailwind's `lg` breakpoint, which is what hides the mobile nav in CSS.
   const isMobileNav = useMediaQuery('(max-width: 1023.98px)');
 
@@ -161,7 +162,7 @@ export default function App() {
             )}
             <div className="flex items-center gap-3">
               <Link
-                to="/drift"
+                to="/f1"
                 className="group flex items-center gap-2 font-mono text-[11px] tracking-[.1em] uppercase text-white/70 hover:text-white no-underline bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-1.5 transition-all duration-300 backdrop-blur-md"
               >
                 <FiFlag className="text-[13px] opacity-80 group-hover:opacity-100 transition-opacity" />
@@ -189,7 +190,7 @@ export default function App() {
             position="right"
             items={[
               ...navLinks.map(item => ({ label: item.name, link: item.href || item.to || sectionHref(item.hash), download: item.download })),
-              { label: 'Race', link: '/drift' },
+              { label: 'Race', link: '/f1' },
             ]}
             colors={['#111114', '#1a1a1e']}
             displaySocials={false}
@@ -233,6 +234,7 @@ export default function App() {
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/drift" element={<Drift />} />
+              <Route path="/f1" element={<F1 />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>

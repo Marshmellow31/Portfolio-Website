@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION, OG_IMAGE, AUTHOR, PORTRAIT } from '../site.config.mjs';
 import { selectedWork, workHistory } from '../src/data/portfolio.js';
 import { blogPosts } from '../src/data/blog.js';
-import { creativeDescription, creatorViewsLabel, creatorViewsMinimum, creatorViewsUpdatedAt, projectsDescription, projectSchema, raceDescription } from '../src/data/seo.js';
+import { creativeDescription, creatorViewsLabel, creatorViewsMinimum, creatorViewsUpdatedAt, projectsDescription, projectSchema, raceDescription, f1Description } from '../src/data/seo.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -421,6 +421,21 @@ const routes = [
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE_URL}/contact` },
+      ],
+    },
+  },
+  {
+    path: '/f1', priority: 0.5,
+    title: 'F1 Grand Prix',
+    description: f1Description,
+    lastmod: lastmodOf('src/pages/F1.jsx'),
+    body: simpleBody('F1 Grand Prix browser game', f1Description),
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'F1 Grand Prix', item: `${SITE_URL}/f1` },
       ],
     },
   },

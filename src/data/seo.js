@@ -12,6 +12,7 @@ export const creativeDescription = `Harshil Patel’s automotive creator portfol
 export const projectsDescription = `${selectedWork.length} projects across personal products, hobby experiments, academic work, research, internships, and client work — expense sharing, databases, simulations, PWAs, native Android, embedded hardware, and AI tools, each with a full case study.`;
 export const creatorSnapshot = snapshot;
 export const raceDescription = 'Race against local AI rivals on Ridge Grand Prix or slide through Harbour Drift Complex in a browser game built with React Three Fiber.';
+export const f1Description = 'Drive a modern single-seater around a 4.6 km circuit against eleven rivals, or chase your own ghost in time trial. A 3D browser game built from scratch with Three.js.';
 
 // These pages describe portfolio work; they do not advertise a price or offer.
 export function projectSchema(project) {

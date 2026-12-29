@@ -383,21 +383,21 @@
       }
     ]
   },
-  "/projects/opensense/cover.webp": {
+  "/projects/opensense/cover-car.webp": {
     "w": 1600,
     "h": 1200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/cover-480.webp"
+        "file": "/projects/opensense/cover-car-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/cover-768.webp"
+        "file": "/projects/opensense/cover-car-768.webp"
       },
       {
         "w": 1200,
-        "file": "/projects/opensense/cover-1200.webp"
+        "file": "/projects/opensense/cover-car-1200.webp"
       }
     ]
   },

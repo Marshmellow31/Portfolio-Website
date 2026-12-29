@@ -48,8 +48,8 @@ export const projectAdditions = [
   {
     slug: 'opensense', group: 'hobby', weight: 'feature', title: 'XUV', simpleTop: true, year: '2026',
     role: 'Android development · 3D · Protocol research', type: 'Car Companion App',
-    image: '/projects/opensense/cover.webp',
-    images: ['cover', 'car', 'health', 'engine', 'climate', 'media', 'drive', 'tablet'].map((name) => `/projects/opensense/${name}.webp`),
+    image: '/projects/opensense/cover-car.webp',
+    images: ['cover-car', 'car', 'health', 'engine', 'climate', 'media', 'drive', 'tablet'].map((name) => `/projects/opensense/${name}.webp`),
     imageNote: 'XUV 0.6.0 in demo mode: all readings are sample values. The pictures are drawn by the app’s own screen tests, with a still of its live 3D car.',
     description: 'An Android app for the Mahindra XUV500, built around a live 3D car.',
     problem: 'I wanted a fast, native and inspectable replacement for the XUV500’s BlueSense app, and to understand the protocol behind its vehicle, climate and media functions.',

@@ -1,0 +1,18 @@
+/* The two lines between car and phone. Upright on narrow screens, level beside
+   the panels on wide ones. A dot travels the way the data goes. */
+.car-link-line { position: relative; width: 2px; min-height: 84px; color: #9CCFEE; background: currentColor; }
+.car-link-out { color: var(--color-text); }
+.car-link-line::after { content: ''; position: absolute; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; left: -3px; bottom: 0; transform: rotate(45deg); }
+.car-link-out::after { bottom: auto; top: 0; transform: rotate(225deg); }
+.car-link-line i { position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; animation: car-link-down 2.4s ease-in-out infinite; }
+.car-link-out i { animation-direction: reverse; animation-delay: 1.2s; }
+@keyframes car-link-down { 0% { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
+
+@media (min-width: 1024px) {
+  .car-link-line { width: 100%; min-height: 0; height: 2px; }
+  .car-link-line::after { left: auto; right: 0; bottom: auto; top: -4px; transform: rotate(-45deg); }
+  .car-link-out::after { right: auto; left: 0; top: -4px; transform: rotate(135deg); }
+  .car-link-line i { top: -3px; left: 0; animation-name: car-link-right; }
+  @keyframes car-link-right { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .car-link-line i { display: none; } }

@@ -1,4 +1,5 @@
 import PayMatrixVisuals from '../components/PayMatrixVisuals';
+import CarLinkDiagram from '../components/CarLinkDiagram';
 import PayMatrixPreview from '../components/PayMatrixPreview';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -311,6 +312,13 @@ export default function ProjectDetail() {
         </div>
       </section>
         </>
+      )}
+
+      {project.slug === 'opensense' && (
+        <section className="px-[clamp(20px,6vw,96px)] pb-[clamp(48px,6vw,88px)]">
+          <h2 className="mt-0 mb-8 font-bold text-text-bright" style={{ fontSize: 'clamp(24px,2.6vw,36px)', letterSpacing: '-0.03em', lineHeight: 1.15 }}>How the car and phone talk</h2>
+          <CarLinkDiagram />
+        </section>
       )}
 
       {project.simpleTop && (

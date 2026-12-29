@@ -56,7 +56,8 @@ export default function ProjectDetail() {
      copy, so the page hides the markup that would say it a second time. */
   const frames = project.frames;
   /* Phone screens at half the page width are blown up past their own size. */
-  const portrait = restImages.length > 0 && restImages.every((src) => galleryImages[src]?.h > galleryImages[src]?.w * 1.3);
+  const isPhone = (src) => galleryImages[src]?.h > galleryImages[src]?.w * 1.3;
+  const portrait = restImages.length > 0 && restImages.every(isPhone);
 
   /* Timeline, role and stack. A project with `simpleTop` shows them after its features instead of beside the title. */
   const details = (
@@ -382,6 +383,23 @@ export default function ProjectDetail() {
           <Reveal className="mb-8">
             <div className="mono-label">In Detail</div>
           </Reveal>
+          {project.phoneGallery ? (
+            /* Phones three in a row at about their real size; anything wider gets a full row below them. */
+            <div className="mx-auto grid max-w-[1080px] grid-cols-2 gap-4 md:grid-cols-3 md:gap-7">
+              {[...restImages.filter(isPhone), ...restImages.filter((src) => !isPhone(src))].map((src, i) => (
+                <Reveal key={src} className={isPhone(src) ? '' : 'col-span-full'}>
+                  <div className="rounded-[18px] md:rounded-[28px] overflow-hidden border border-border-strong">
+                    <GalleryImage
+                      src={src}
+                      alt={`${project.title} — screen ${i + 2}`}
+                      sizes={isPhone(src) ? '(min-width: 1240px) 342px, (min-width: 768px) 28vw, 44vw' : '(min-width: 1240px) 1080px, 90vw'}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          ) : (
           <div className={portrait ? 'grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-4' : 'grid gap-6 md:grid-cols-2'}>
             {restImages.map((src, i) => (
               <Reveal
@@ -398,6 +416,7 @@ export default function ProjectDetail() {
               </Reveal>
             ))}
           </div>
+          )}
         </section>
       )}
 

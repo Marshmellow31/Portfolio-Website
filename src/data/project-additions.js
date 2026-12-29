@@ -46,7 +46,7 @@ export const projectAdditions = [
     link: null, github: 'https://github.com/Marshmellow31/ITool', live: false, statusLabel: 'ACTIVE DEVELOPMENT',
   },
   {
-    slug: 'opensense', group: 'hobby', weight: 'feature', title: 'XUV', simpleTop: true, year: '2026',
+    slug: 'opensense', group: 'hobby', weight: 'feature', title: 'XUV', simpleTop: true, phoneGallery: true, year: '2026',
     role: 'Android development · 3D · Protocol research', type: 'Car Companion App',
     image: '/projects/opensense/cover-car.webp',
     images: ['cover-car', 'car', 'health', 'engine', 'climate', 'media', 'drive', 'tablet'].map((name) => `/projects/opensense/${name}.webp`),

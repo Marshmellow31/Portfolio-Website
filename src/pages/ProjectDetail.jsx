@@ -2,7 +2,7 @@ import PayMatrixVisuals from '../components/PayMatrixVisuals';
 import PayMatrixPreview from '../components/PayMatrixPreview';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiFileText, FiGlobe } from 'react-icons/fi';
+import { FiDownload, FiArrowUpRight, FiFileText, FiGlobe } from 'react-icons/fi';
 import { FaGithub } from 'react-icons/fa';
 import { FaInstagram } from 'react-icons/fa6';
 import { selectedWork, getProjectBySlug } from '../data/portfolio';
@@ -58,6 +58,38 @@ export default function ProjectDetail() {
   /* Phone screens at half the page width are blown up past their own size. */
   const portrait = restImages.length > 0 && restImages.every((src) => galleryImages[src]?.h > galleryImages[src]?.w * 1.3);
 
+  /* Timeline, role and stack. A project with `simpleTop` shows them after its features instead of beside the title. */
+  const details = (
+    <>
+      {/* Row 1: Timeline & Role */}
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-1.5">TIMELINE &amp; TYPE</div>
+          <div className="font-mono text-[12px] leading-[1.5] tracking-[.04em] text-text">{project.year} · {project.type}</div>
+        </div>
+        <div>
+          <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-1.5">ROLE</div>
+          <div className="font-mono text-[12px] leading-[1.5] tracking-[.04em] text-text">{project.role}</div>
+        </div>
+      </div>
+
+      {/* Row 2: Stack Pills */}
+      <div>
+        <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-2">CORE STACK</div>
+        <div className="flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="font-mono text-[10.5px] tracking-[.04em] text-text bg-white/[0.04] border border-white/10 px-2.5 py-0.5 rounded whitespace-nowrap"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+
   return (
     <div className="min-h-screen">
       {/* ── Side-by-Side Hero Section: Text on Left, Image Box on Right ── */}
@@ -72,6 +104,7 @@ export default function ProjectDetail() {
               ← ALL PROJECTS
             </Link>
 
+            {!project.simpleTop && (
             <div className="flex flex-wrap items-center gap-x-[14px] gap-y-3 mb-4">
               <div className="w-10 h-px bg-text" />
               <span className="mono-label whitespace-nowrap">Case Study — {project.num} / {String(selectedWork.length).padStart(2, '0')}</span>
@@ -81,6 +114,7 @@ export default function ProjectDetail() {
                 </span>
               )}
             </div>
+            )}
 
             <h1
               className="m-0 font-bold text-text-bright"
@@ -99,38 +133,23 @@ export default function ProjectDetail() {
             {project.playStore && <PayMatrixAvailability />}
 
             {/* Meta details strip */}
-            <div className="mt-7 pt-5 border-t border-border flex flex-col gap-5">
-              {/* Row 1: Timeline & Role */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-1.5">TIMELINE &amp; TYPE</div>
-                  <div className="font-mono text-[12px] leading-[1.5] tracking-[.04em] text-text">{project.year} · {project.type}</div>
-                </div>
-                <div>
-                  <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-1.5">ROLE</div>
-                  <div className="font-mono text-[12px] leading-[1.5] tracking-[.04em] text-text">{project.role}</div>
-                </div>
-              </div>
-
-              {/* Row 2: Stack Pills */}
-              <div>
-                <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-2">CORE STACK</div>
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-[10.5px] tracking-[.04em] text-text bg-white/[0.04] border border-white/10 px-2.5 py-0.5 rounded whitespace-nowrap"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div className={`mt-7 flex flex-col gap-5 ${project.simpleTop ? '' : 'pt-5 border-t border-border'}`}>
+              {!project.simpleTop && details}
 
               {/* Row 3: Action Links with Actual Platform Logos */}
               <div>
-                <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-2">PLATFORM LINKS</div>
+                {!project.simpleTop && <div className="font-mono text-[10px] tracking-[.2em] text-text-faint mb-2">PLATFORM LINKS</div>}
                 <div className="flex flex-wrap items-center gap-2">
+                  {project.download && (
+                    <a
+                      href={project.download.href}
+                      aria-label={`${project.download.label}: ${project.title}, ${project.download.note}`}
+                      className="group inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[.04em] text-black bg-white hover:bg-white/90 border border-white rounded-md px-2.5 py-1.5 transition-all no-underline shadow-sm"
+                    >
+                      <FiDownload className="text-[13px]" />
+                      <span>{project.download.label}</span>
+                    </a>
+                  )}
                   {project.link && (
                     <a
                       href={project.link}
@@ -195,6 +214,11 @@ export default function ProjectDetail() {
                     <span className="font-mono text-[11px] text-text-faint">PRIVATE CLIENT WORK</span>
                   )}
                 </div>
+                {project.download && (
+                  <p className="mt-2.5 mb-0 text-xs leading-relaxed text-text-muted">
+                    {project.download.note} · <a href={project.download.notes} target="_blank" rel="noreferrer" className="text-text underline underline-offset-2">Release notes</a>
+                  </p>
+                )}
               </div>
             </div>
           </Reveal>
@@ -231,7 +255,7 @@ export default function ProjectDetail() {
                 )}
               </motion.div>
             </div>
-            {project.imageNote && (
+            {project.imageNote && !project.simpleTop && (
               <p className="mt-3 mb-0 text-xs leading-relaxed text-text-muted">{project.imageNote}</p>
             )}
           </Reveal>
@@ -286,6 +310,16 @@ export default function ProjectDetail() {
         </div>
       </section>
         </>
+      )}
+
+      {project.simpleTop && (
+        <section className="px-[clamp(20px,6vw,96px)] pb-[clamp(48px,6vw,88px)]">
+          <Reveal>
+            <div className="mono-label mb-6">Details</div>
+            <div className="flex flex-col gap-6 max-w-[760px]">{details}</div>
+            {project.imageNote && <p className="mt-6 mb-0 max-w-[760px] text-xs leading-relaxed text-text-muted">{project.imageNote}</p>}
+          </Reveal>
+        </section>
       )}
 
       {/* ── How it was built + achievements (projects that define them) ── */}

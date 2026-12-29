@@ -383,87 +383,127 @@
       }
     ]
   },
-  "/projects/opensense/vehicle-demo-dark.webp": {
-    "w": 1080,
-    "h": 2400,
+  "/projects/opensense/cover.webp": {
+    "w": 1600,
+    "h": 1200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/vehicle-demo-dark-480.webp"
+        "file": "/projects/opensense/cover-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/vehicle-demo-dark-768.webp"
+        "file": "/projects/opensense/cover-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/opensense/cover-1200.webp"
       }
     ]
   },
-  "/projects/opensense/climate-dark.webp": {
-    "w": 1080,
-    "h": 2400,
+  "/projects/opensense/car.webp": {
+    "w": 1078,
+    "h": 2200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/climate-dark-480.webp"
+        "file": "/projects/opensense/car-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/climate-dark-768.webp"
+        "file": "/projects/opensense/car-768.webp"
       }
     ]
   },
-  "/projects/opensense/media-dark.webp": {
-    "w": 1080,
-    "h": 2400,
+  "/projects/opensense/health.webp": {
+    "w": 1078,
+    "h": 2200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/media-dark-480.webp"
+        "file": "/projects/opensense/health-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/media-dark-768.webp"
+        "file": "/projects/opensense/health-768.webp"
       }
     ]
   },
-  "/projects/opensense/insights-dark.webp": {
-    "w": 1080,
-    "h": 2400,
+  "/projects/opensense/engine.webp": {
+    "w": 1078,
+    "h": 2200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/insights-dark-480.webp"
+        "file": "/projects/opensense/engine-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/insights-dark-768.webp"
+        "file": "/projects/opensense/engine-768.webp"
       }
     ]
   },
-  "/projects/opensense/vehicle-light.webp": {
-    "w": 1080,
-    "h": 2400,
+  "/projects/opensense/climate.webp": {
+    "w": 1078,
+    "h": 2200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/vehicle-light-480.webp"
+        "file": "/projects/opensense/climate-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/vehicle-light-768.webp"
+        "file": "/projects/opensense/climate-768.webp"
       }
     ]
   },
-  "/projects/opensense/settings-dark.webp": {
-    "w": 1080,
-    "h": 2400,
+  "/projects/opensense/media.webp": {
+    "w": 1078,
+    "h": 2200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/settings-dark-480.webp"
+        "file": "/projects/opensense/media-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/settings-dark-768.webp"
+        "file": "/projects/opensense/media-768.webp"
+      }
+    ]
+  },
+  "/projects/opensense/drive.webp": {
+    "w": 1078,
+    "h": 2200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/opensense/drive-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/opensense/drive-768.webp"
+      }
+    ]
+  },
+  "/projects/opensense/tablet.webp": {
+    "w": 2400,
+    "h": 1480,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/opensense/tablet-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/opensense/tablet-768.webp"
+      },
+      {
+        "w": 1200,
+        "file": "/projects/opensense/tablet-1200.webp"
+      },
+      {
+        "w": 1600,
+        "file": "/projects/opensense/tablet-1600.webp"
       }
     ]
   },

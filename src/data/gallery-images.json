@@ -383,21 +383,21 @@
       }
     ]
   },
-  "/projects/opensense/cover-car.webp": {
+  "/projects/opensense/cheetah-cover.webp": {
     "w": 1600,
     "h": 1200,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/cover-car-480.webp"
+        "file": "/projects/opensense/cheetah-cover-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/cover-car-768.webp"
+        "file": "/projects/opensense/cheetah-cover-768.webp"
       },
       {
         "w": 1200,
-        "file": "/projects/opensense/cover-car-1200.webp"
+        "file": "/projects/opensense/cheetah-cover-1200.webp"
       }
     ]
   },
@@ -412,34 +412,6 @@
       {
         "w": 768,
         "file": "/projects/opensense/car-768.webp"
-      }
-    ]
-  },
-  "/projects/opensense/health.webp": {
-    "w": 1078,
-    "h": 2200,
-    "srcset": [
-      {
-        "w": 480,
-        "file": "/projects/opensense/health-480.webp"
-      },
-      {
-        "w": 768,
-        "file": "/projects/opensense/health-768.webp"
-      }
-    ]
-  },
-  "/projects/opensense/engine.webp": {
-    "w": 1078,
-    "h": 2200,
-    "srcset": [
-      {
-        "w": 480,
-        "file": "/projects/opensense/engine-480.webp"
-      },
-      {
-        "w": 768,
-        "file": "/projects/opensense/engine-768.webp"
       }
     ]
   },
@@ -485,25 +457,53 @@
       }
     ]
   },
-  "/projects/opensense/tablet.webp": {
+  "/projects/opensense/tablet-climate.webp": {
     "w": 2400,
     "h": 1480,
     "srcset": [
       {
         "w": 480,
-        "file": "/projects/opensense/tablet-480.webp"
+        "file": "/projects/opensense/tablet-climate-480.webp"
       },
       {
         "w": 768,
-        "file": "/projects/opensense/tablet-768.webp"
+        "file": "/projects/opensense/tablet-climate-768.webp"
       },
       {
         "w": 1200,
-        "file": "/projects/opensense/tablet-1200.webp"
+        "file": "/projects/opensense/tablet-climate-1200.webp"
       },
       {
         "w": 1600,
-        "file": "/projects/opensense/tablet-1600.webp"
+        "file": "/projects/opensense/tablet-climate-1600.webp"
+      }
+    ]
+  },
+  "/projects/opensense/health-beta.webp": {
+    "w": 1078,
+    "h": 2200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/opensense/health-beta-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/opensense/health-beta-768.webp"
+      }
+    ]
+  },
+  "/projects/opensense/engine-beta.webp": {
+    "w": 1078,
+    "h": 2200,
+    "srcset": [
+      {
+        "w": 480,
+        "file": "/projects/opensense/engine-beta-480.webp"
+      },
+      {
+        "w": 768,
+        "file": "/projects/opensense/engine-beta-768.webp"
       }
     ]
   },

@@ -118,6 +118,7 @@ export default function ProjectDetail() {
             </div>
             )}
 
+            {project.icon && <img src={project.icon} alt="" width="88" height="88" className="mb-5 block h-[88px] w-[88px]" />}
             <h1
               className="m-0 font-bold text-text-bright"
               style={{ fontSize: 'clamp(40px,5.5vw,76px)', letterSpacing: '-0.045em', lineHeight: 0.96 }}

@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { FiArrowDown, FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import './CarLinkDiagram.css';
 
-/* How the XUV app and the car talk. Written from the app's own code and
+/* How the Cheetah app and the car talk. Written from the app's own code and
    protocol notes (docs/architecture.md and docs/protocol-new.md there), so keep
    it in step with them. Readings run left to right in blue, commands run back
    in white; on a narrow screen the same steps read from top to bottom. */
@@ -97,7 +97,7 @@ export default function CarLinkDiagram() {
       </ol>
 
       <figcaption className="mt-8 max-w-[760px] text-xs leading-relaxed text-text-muted">
-        If the car stays silent for 20 seconds, the app reconnects by itself. Readings have arrived from a real 2018 XUV500 W7; the commands still need checking one by one in a car.
+        If the car stays silent for 20 seconds, the app reconnects by itself. Readings and the main climate and media commands work in a real 2018 XUV500 W7; other variants are untested.
       </figcaption>
     </figure>
   );

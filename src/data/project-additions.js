@@ -46,7 +46,7 @@ export const projectAdditions = [
     link: null, github: 'https://github.com/Marshmellow31/ITool', live: false, statusLabel: 'ACTIVE DEVELOPMENT',
   },
   {
-    slug: 'opensense', group: 'hobby', weight: 'feature', title: 'Cheetah', simpleTop: true, phoneGallery: true, year: '2026',
+    slug: 'cheetah', group: 'hobby', weight: 'feature', title: 'Cheetah', simpleTop: true, phoneGallery: true, year: '2026',
     role: 'Android development · 3D · Protocol research', type: 'Car Companion App',
     image: '/projects/opensense/cheetah-cover.webp', ogImage: '/projects/opensense/cheetah-og.jpg', icon: '/projects/opensense/cheetah-icon.webp',
     images: ['cheetah-cover', 'car', 'climate', 'media', 'drive', 'tablet-climate', 'health-beta', 'engine-beta'].map((name) => `/projects/opensense/${name}.webp`),
@@ -64,12 +64,12 @@ export const projectAdditions = [
     outcome: 'Connected to a real 2018 XUV500 W7 in December 2026: its readings arrive, and playback, volume, source, temperature, fan, AC and third-row AC work from the phone. It is still a preview: Car health does not work yet, and other XUV500 variants are untested. Not affiliated with Mahindra.',
     stack: ['Kotlin', 'Jetpack Compose', 'OpenGL ES 3', 'Bluetooth Classic', 'Coroutines'],
     download: {
-      href: 'https://github.com/Marshmellow31/OpenSense/releases/download/v0.6.1-dev/Cheetah.apk',
+      href: 'https://github.com/Marshmellow31/Cheetah/releases/download/v0.6.1-dev/Cheetah.apk',
       label: 'Download APK',
       note: 'Preview for Android 8 and newer',
-      notes: 'https://github.com/Marshmellow31/OpenSense/releases/tag/v0.6.1-dev',
+      notes: 'https://github.com/Marshmellow31/Cheetah/releases/tag/v0.6.1-dev',
     },
-    link: null, github: 'https://github.com/Marshmellow31/OpenSense', live: false, statusLabel: 'PREVIEW',
+    link: null, github: 'https://github.com/Marshmellow31/Cheetah', live: false, statusLabel: 'PREVIEW',
   },
   {
     slug: 'pineapple-music', group: 'hobby', weight: 'feature', title: 'Pineapple Music', year: '2026',

@@ -3,7 +3,8 @@
     { "source": "/drive", "destination": "/drift", "permanent": true },
     { "source": "/playground", "destination": "/drift", "permanent": true },
     { "source": "/model", "destination": "/", "permanent": true },
-    { "source": "/projects/no-fly-zone-simulator", "destination": "/projects/drone-no-fly-zone-simulator", "permanent": true }
+    { "source": "/projects/no-fly-zone-simulator", "destination": "/projects/drone-no-fly-zone-simulator", "permanent": true },
+    { "source": "/projects/opensense", "destination": "/projects/cheetah", "permanent": true }
   ],
   "headers": [
     {

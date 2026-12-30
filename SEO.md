@@ -76,7 +76,7 @@ that matter for a competitive name query.
 ### Four new project pages — 2026-10-27
 
 The build now generates 32 sitemap routes, including `/projects/podium`,
-`/projects/itool`, `/projects/opensense` and `/projects/pineapple-music`.
+`/projects/itool`, `/projects/cheetah` and `/projects/pineapple-music`.
 Titles, descriptions, canonical URLs, CreativeWork/Breadcrumb structured data,
 image sitemap entries and internal project links come from the project data.
 Static content includes experimental status and image provenance. Sitemap

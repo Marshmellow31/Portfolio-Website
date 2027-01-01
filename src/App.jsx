@@ -9,6 +9,7 @@ import FloatingTerminal from './components/FloatingTerminal/FloatingTerminal';
 import Cursor from './components/Cursor/Cursor';
 import ErrorBoundary from './components/ErrorBoundary';
 import useMediaQuery from './utils/useMediaQuery';
+import { trackDownloads, trackView } from './lib/site-stats';
 
 /* The mobile nav is the only thing on the site that pulls in GSAP (~70 KB).
    Importing it statically put that on the critical path of every page — and
@@ -86,6 +87,10 @@ export default function App() {
     else window.scrollTo(0, 0);
     setIsMenuOpen(false);
   }, [location.pathname, lenis]);
+
+  // Visits and download clicks, saved in the site's own database
+  useEffect(() => trackView(location.pathname), [location.pathname]);
+  useEffect(() => trackDownloads(), []);
 
   // Lock body scroll when the mobile menu is open
   useEffect(() => {

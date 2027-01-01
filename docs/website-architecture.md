@@ -187,6 +187,7 @@ sequenceDiagram
 | Royal Enfield CDN | InfinityRT proprietary scene data/textures | Third-party network dependency; loading and unsupported handling in iframe integration |
 | Google Fonts | JetBrains Mono stylesheet/font | Preconnect, stylesheet preload and asynchronous media swap with no-JS stylesheet fallback |
 | Vercel Analytics | Globally mounted analytics SDK | Actual dashboard, traffic and events were not inspected |
+| Site statistics | Supabase project `portfolio`: `stats` schema, `track` and `record-downloads` functions, hourly timer (see `supabase/`) | Visits are recorded on the live domain only; stats are private, Cheetah totals are public |
 | External project/social links | Link navigation to products, repositories, social accounts or mail client | No portfolio database connection implied |
 
 Browser memory holds form status, selections, accordion/guide state and active game objects. localStorage holds terminal geometry, APK cache and game records. Static JavaScript/JSON files hold content. The portfolio does not copy paymatrix's financial records or Firebase database into this site.

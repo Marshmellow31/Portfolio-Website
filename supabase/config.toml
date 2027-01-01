@@ -1,0 +1,9 @@
+project_id = "myydaujriwyapmljbcmy"
+
+# Both are called without a login: `track` by visitors' browsers and
+# `record-downloads` by the hourly database timer. Each checks its own input.
+[functions.track]
+verify_jwt = false
+
+[functions.record-downloads]
+verify_jwt = false

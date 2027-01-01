@@ -1,5 +1,7 @@
 import PayMatrixVisuals from '../components/PayMatrixVisuals';
 import CarLinkDiagram from '../components/CarLinkDiagram';
+import CheetahDownloads from '../components/CheetahDownloads';
+import MoreFromHarshil from '../components/MoreFromHarshil';
 import PayMatrixPreview from '../components/PayMatrixPreview';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -265,6 +267,13 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {project.slug === 'cheetah' && (
+        <section className="px-[clamp(20px,6vw,96px)] py-[clamp(48px,6vw,88px)] border-b border-border">
+          <h2 className="mt-0 mb-8 font-bold text-text-bright" style={{ fontSize: 'clamp(24px,2.6vw,36px)', letterSpacing: '-0.03em', lineHeight: 1.15 }}>Total downloads</h2>
+          <CheetahDownloads />
+        </section>
+      )}
+
       {/* paymatrix tells its story visually; every other project keeps the written sections. */}
       {project.slug === 'paymatrix' ? <PayMatrixVisuals /> : (
         <>
@@ -489,6 +498,8 @@ export default function ProjectDetail() {
           </Reveal>
         </section>
       )}
+
+      {project.slug === 'cheetah' && <MoreFromHarshil />}
 
       {/* ── Prev / Next ── */}
       <section className="border-t border-border grid md:grid-cols-2">
